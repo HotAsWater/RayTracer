@@ -1,0 +1,22 @@
+#pragma once
+
+#include "IPrimitives.hpp"
+
+namespace RayTracer
+{
+	class APrimitives : public IPrimitives {
+	private:
+	public:
+		APrimitives(const Math::Point3D &origin, const RayTracer::Material &material);
+		~APrimitives();
+
+		RayTracer::Material getMaterial(void) const;
+		void setMaterial(const RayTracer::Material &material);
+
+		Math::Point3D getOrigin(void) const;
+		void setOrigin(const Math::Point3D &origin);
+	protected:
+		Math::Point3D _origin;
+		RayTracer::Material _material;
+	};
+}
