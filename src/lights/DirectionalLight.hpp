@@ -1,0 +1,17 @@
+#pragma once
+
+#include "ALights.hpp"
+#include "../math/Point3D.hpp"
+
+namespace RayTracer
+{
+	class Directional : public ALights {
+	private:
+		Math::Vec3 _direction;
+	public:
+		Directional(const Math::Vec3 &color, const Math::Vec3 &direction);
+
+		Math::Vec3 computeLightContribution(const RayTracer::HitRecord &hitRecord) const override;
+	protected:
+	};
+}

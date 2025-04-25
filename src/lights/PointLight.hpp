@@ -1,0 +1,20 @@
+#pragma once
+
+#include "ALights.hpp"
+#include "../math/Point3D.hpp"
+
+namespace RayTracer
+{
+	class Point : public ALights {
+	private:
+		Math::Point3D _origin;
+	    double _constant;
+	    double _linear;
+	    double _quadratic;
+	public:
+		Point(const Math::Vec3 &color, const Math::Point3D &origin, double constant, double linear, double quadratic);
+
+		Math::Vec3 computeLightContribution(const RayTracer::HitRecord &hitRecord) const override;
+	protected:
+	};
+}
