@@ -10,7 +10,7 @@ namespace RayTracer
 	public:
 		Plane(const Math::Point3D &origin, const RayTracer::Material &material, const Math::Vec3 &normal);
 
-		bool hit(const Ray &ray) const override;
+		bool hit(const Ray &ray, RayTracer::HitRecord &hitRecordy) const override;
 	protected:
 	};
 }

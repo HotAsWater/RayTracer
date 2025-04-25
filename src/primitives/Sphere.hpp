@@ -10,7 +10,7 @@ namespace RayTracer
 	public:
 		Sphere(const Math::Point3D &origin, const RayTracer::Material &material, double radius);
 
-		bool hit(const Ray &ray) const override;
+		bool hit(const Ray &ray, RayTracer::HitRecord &hitRecord) const override;
 	protected:
 	};
 }

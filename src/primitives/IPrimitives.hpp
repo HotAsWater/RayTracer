@@ -3,6 +3,7 @@
 #include "../math/MathInclude.hpp"
 #include "../material/Material.hpp"
 #include "../raytracer/Ray.hpp"
+#include "../raytracer/HitRecord.hpp"
 
 namespace RayTracer
 {
@@ -10,6 +11,6 @@ namespace RayTracer
 	public:
 		virtual ~IPrimitives() = default;
 
-		virtual bool hit(const Ray &ray) const = 0; // change the return value to a class stocking all info needed
+		virtual bool hit(const Ray &ray, RayTracer::HitRecord &hitRecord) const = 0; // change the return value to a class stocking all info needed
 	};
 }
