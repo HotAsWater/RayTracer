@@ -5,6 +5,13 @@ namespace Math
 	Rectangle3D::Rectangle3D(const Math::Point3D &left_corner, const Math::Vec3 &_horizontal, const Math::Vec3 &vertical)
     : _lower_left_corner(left_corner), _horizontal(_horizontal), _vertical(vertical) {}
 
+    Rectangle3D::Rectangle3D(const Rectangle3D &rect)
+    {
+        _lower_left_corner = rect._lower_left_corner;
+        _horizontal = rect._horizontal;
+        _vertical = rect._vertical;
+    }
+
     Point3D Rectangle3D::pointAt(double u, double v)
     {
         if (u < 0.0 || u > 1.0 || v < 0.0 || v > 1.0) {

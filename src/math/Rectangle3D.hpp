@@ -13,6 +13,7 @@ namespace Math
 	public:
 		Rectangle3D() = default;
 		Rectangle3D(const Math::Point3D &left_corner, const Math::Vec3 &_horizontal, const Math::Vec3 &vertical);
+		Rectangle3D(const Rectangle3D &rect);
 
 		Math::Point3D pointAt(double u, double v);
 
