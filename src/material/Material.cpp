@@ -2,20 +2,20 @@
 
 namespace RayTracer
 {
-	Material::Material(const sf::Color &color)
+	Material::Material(const RayTracer::Color &color)
 	{
 		_color = color;
-		_roughness = 1.0f;
+		_roughness = 1.0;
 		_metallic = 0.0;
 		_specular = 0.0;
 		_ambient = 0.0;
 		_shininess = 0.0;
 	}
 
-	Material::Material(const sf::Color &color, float roughness, float metallic, float specular, float ambient, float shininess)
+	Material::Material(const RayTracer::Color &color, float roughness, float metallic, float specular, float ambient, float shininess)
 	:_color(color), _roughness(roughness), _metallic(metallic), _specular(specular), _ambient(ambient), _shininess(shininess) {}
 
-	sf::Color 	Material::getColor() const
+	RayTracer::Color 	Material::getColor() const
 	{
 		return _color;
 	}
@@ -45,7 +45,7 @@ namespace RayTracer
 		return _shininess;
 	}
 
-	void 		Material::setColor(const sf::Color& color)
+	void 		Material::setColor(const RayTracer::Color& color)
 	{
 		_color = color;
 	}
