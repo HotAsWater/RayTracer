@@ -27,7 +27,7 @@ namespace Math
 		double getLength(void) const;
 		double dot(const Vec3 &other) const;
 
-		Vec3 normalize() const;
+		Vec3 normalize(void) const;
 
 		Vec3 operator*(const double &value) const;
 		Vec3 &operator*=(const double &value);
@@ -38,6 +38,7 @@ namespace Math
 		Vec3 operator+(const Vec3 &other) const;
 		Vec3 &operator+=(const Vec3 &other);
 
+		Vec3 operator-() const;
 		Vec3 operator-(const Vec3 &other) const;
 		Vec3 &operator-=(const Vec3 &other);
 

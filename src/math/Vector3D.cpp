@@ -77,6 +77,11 @@ namespace Math
 		return *this;
 	}
 	
+	Vec3 Vec3::operator-() const
+	{
+		return Vec3(_x * -1, _y * -1, _z * -1);
+	}
+
 	Vec3 Vec3::operator-(const Vec3& other) const
 	{
 		return Vec3(_x - other._x, _y - other._y, _z - other._z);
