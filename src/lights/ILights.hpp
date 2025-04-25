@@ -2,7 +2,7 @@
 
 #include "../math/Vector3D.hpp"
 #include "../material/Color.hpp"
-#include "../raytracer/HitRecord.hpp"
+#include "../rays/HitRecord.hpp"
 
 namespace RayTracer
 {

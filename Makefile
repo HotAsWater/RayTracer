@@ -15,7 +15,7 @@ PRIMITIVES	=	./src/primitives/
 VISION		=	./src/vision/
 MATH		=	./src/math/
 MATERIAL	=	./src/material/
-RAYTRACER	=	./src/raytracer/
+RAYTRACER	=	./src/rays/
 LIGHTS		=	./src/lights/
 UTILS		=	./src/utils/
 

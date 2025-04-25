@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../math/MathInclude.hpp"
-#include "../raytracer/Ray.hpp"
+#include "../rays/Ray.hpp"
 #include <cmath>
 
 namespace RayTracer

@@ -2,8 +2,8 @@
 
 #include "../math/MathInclude.hpp"
 #include "../material/Material.hpp"
-#include "../raytracer/Ray.hpp"
-#include "../raytracer/HitRecord.hpp"
+#include "../rays/Ray.hpp"
+#include "../rays/HitRecord.hpp"
 
 namespace RayTracer
 {
