@@ -4,6 +4,9 @@
 #include "../material/Color.hpp"
 #include "../rays/HitRecord.hpp"
 
+#include <libconfig.h++>
+#include "../utils/Utils.hpp"
+
 namespace RayTracer
 {
 	class ILights {

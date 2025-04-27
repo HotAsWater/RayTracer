@@ -12,66 +12,30 @@ namespace RayTracer
 		_shininess = 0.0;
 	}
 
-	Material::Material(const RayTracer::Color &color, float roughness, float metallic, float specular, float ambient, float shininess)
+	Material::Material(const RayTracer::Color &color, double roughness, double metallic, double specular, double ambient, double shininess)
 	:_color(color), _roughness(roughness), _metallic(metallic), _specular(specular), _ambient(ambient), _shininess(shininess) {}
 
-	RayTracer::Color 	Material::getColor() const
-	{
-		return _color;
-	}
+	RayTracer::Color 	Material::getColor() const { return _color; }
 
-	float 		Material::getRoughness() const
-	{
-		return _roughness;
-	}
+	double 		Material::getRoughness() const { return _roughness; }
 
-	float 		Material::getMetallic() const
-	{
-		return _metallic;
-	}
+	double 		Material::getMetallic() const { return _metallic; }
 
-	float 		Material::getSpecular() const
-	{
-		return _specular;
-	}
+	double 		Material::getSpecular() const { return _specular; }
 
-	float 		Material::getAmbient() const
-	{
-		return _ambient;
-	}
+	double 		Material::getAmbient() const { return _ambient; }
 
-	float 		Material::getShininess() const
-	{
-		return _shininess;
-	}
+	double 		Material::getShininess() const { return _shininess; }
 
-	void 		Material::setColor(const RayTracer::Color& color)
-	{
-		_color = color;
-	}
+	void 		Material::setColor(const RayTracer::Color& color) { _color = color; }
 
-	void 		Material::setRoughness(float roughness)
-	{
-		_roughness = roughness;
-	}
+	void 		Material::setRoughness(double roughness) { _roughness = roughness; }
 
-	void 		Material::setMetallic(float metallic)
-	{
-		_metallic = metallic;
-	}
+	void 		Material::setMetallic(double metallic) { _metallic = metallic; }
 
-	void 		Material::setSpecular(float specular)
-	{
-		_specular = specular;
-	}
+	void 		Material::setSpecular(double specular) { _specular = specular; }
 
-	void 		Material::setAmbient(float ambient)
-	{
-		_ambient = ambient;
-	}
+	void 		Material::setAmbient(double ambient) { _ambient = ambient; }
 
-	void 		Material::setShininess(float shininess)
-	{
-		_shininess = shininess;
-	}
+	void 		Material::setShininess(double shininess) { _shininess = shininess; }
 }

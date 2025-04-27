@@ -5,12 +5,8 @@
 
 namespace RayTracer
 {
-	class Factory {
+	class FactoryPrim {
 	public:
-		createPrim(const std::string &primType, std::map<std::string, std::string>) {
-			if (primType == type::Sphere) {
-			// do craete sphere;
-			}
-		}
-	}
+		static std::shared_ptr<IPrimitives> createPrimitive(const std::string &primType, const libconfig::Setting& setting);
+	};
 }

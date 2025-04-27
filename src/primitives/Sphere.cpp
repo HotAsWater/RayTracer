@@ -10,6 +10,37 @@ namespace RayTracer
 		}
 	}
 
+	Sphere::Sphere(const libconfig::Setting& setting)
+	{
+		const auto &origin = setting["origin"];
+		const auto &material = setting["material"];
+		const auto &rgba = material["rgba"];
+
+        _radius = Utils::readSettingAsDouble(setting["r"]);
+
+        printf("radius of new sphere is %.2f\n", _radius);
+
+        _origin = (Math::Point3D) {Utils::readSettingAsDouble(origin["x"]),
+					Utils::readSettingAsDouble(origin["y"]),
+					Utils::readSettingAsDouble(origin["z"])};
+
+		printf("origin %.2f %.2f %.2f\n", Utils::readSettingAsDouble(origin["x"]),
+					Utils::readSettingAsDouble(origin["y"]),
+					Utils::readSettingAsDouble(origin["z"]));
+
+        RayTracer::Color color = (RayTracer::Color) {Utils::readSettingAsDouble(rgba["r"]),
+								Utils::readSettingAsDouble(rgba["g"]),
+								Utils::readSettingAsDouble(rgba["b"]),
+								Utils::readSettingAsDouble(rgba["a"])};
+
+        _material = (RayTracer::Material) {color,
+					Utils::readSettingAsDouble(material["roughness"]),
+					Utils::readSettingAsDouble(material["metallic"]),
+					Utils::readSettingAsDouble(material["specular"]),
+					Utils::readSettingAsDouble(material["ambient"]),
+					Utils::readSettingAsDouble(material["shininess"])};
+	}
+
 	bool Sphere::hit(const Ray &ray, RayTracer::HitRecord &hitRecord) const {
         Math::Vec3 oc = ray.getOrigin() - _origin;
         double a = ray.getDirection().dot(ray.getDirection());

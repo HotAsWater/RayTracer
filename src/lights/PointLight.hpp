@@ -13,6 +13,7 @@ namespace RayTracer
 	    double _quadratic;
 	public:
 		Point(const Math::Vec3 &color, const Math::Point3D &origin, double constant, double linear, double quadratic);
+		Point(const libconfig::Setting& setting);
 
 		Math::Vec3 computeLightContribution(const RayTracer::HitRecord &hitRecord) const override;
 	protected:

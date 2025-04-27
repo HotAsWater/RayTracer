@@ -1,6 +1,3 @@
-#include "primitives/Sphere.hpp"
-#include "primitives/Plane.hpp"
-#include "Scene.hpp"
 #include "Simulation.hpp"
 
 #include <cstdio>

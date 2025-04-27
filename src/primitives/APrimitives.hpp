@@ -7,6 +7,7 @@ namespace RayTracer
 	class APrimitives : public IPrimitives {
 	private:
 	public:
+		APrimitives() = default;
 		APrimitives(const Math::Point3D &origin, const RayTracer::Material &material);
 		~APrimitives();
 

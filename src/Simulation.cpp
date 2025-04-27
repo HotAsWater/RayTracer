@@ -10,10 +10,12 @@ namespace RayTracer
 
 	void Simulation::startSimulation(void)
 	{
+		_mainScene.createSceneFromFile(_currentSceneFile);
 		std::vector<std::vector<std::string>> screen;
 
 		std::vector<std::shared_ptr<RayTracer::IPrimitives>> allPrimitives = _mainScene.getPrimitives();
 		std::vector<std::shared_ptr<RayTracer::ILights>> allLights = _mainScene.getLights();
+		
 		RayTracer::Camera cam = _mainScene.getCamera();
 
 		for (double y = 0; y < HEIGHT; ++y)

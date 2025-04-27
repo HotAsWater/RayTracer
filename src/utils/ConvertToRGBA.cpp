@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <algorithm>
+#include <libconfig.h++>
 
 namespace Utils
 {
@@ -27,4 +28,13 @@ namespace Utils
 
 	// 	return result;
 	// }
+
+	double readSettingAsDouble(const libconfig::Setting& setting) {
+	    if (setting.getType() == libconfig::Setting::TypeInt)
+	        return static_cast<double>(static_cast<int>(setting));
+	    else if (setting.getType() == libconfig::Setting::TypeFloat)
+	        return static_cast<double>(static_cast<float>(setting));
+	    else
+	        throw std::runtime_error("Expected int or float value");
+	}
 }

@@ -7,6 +7,7 @@ namespace RayTracer
 	class ALights : public ILights{
 	private:
 	public:
+		ALights() = default;
 		ALights(const Math::Vec3 &color);
 		~ALights();
 

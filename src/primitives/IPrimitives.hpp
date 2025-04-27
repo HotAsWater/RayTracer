@@ -5,6 +5,9 @@
 #include "../rays/Ray.hpp"
 #include "../rays/HitRecord.hpp"
 
+#include <libconfig.h++>
+#include "../utils/Utils.hpp"
+
 namespace RayTracer
 {
 	class IPrimitives {

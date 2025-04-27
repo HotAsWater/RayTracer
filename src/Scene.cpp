@@ -1,37 +1,92 @@
 #include "Scene.hpp"
 
-#define WIDTH 1920.0
-#define HEIGHT 1080.0
-
 namespace RayTracer
 {
-	Scene::Scene()
+	void Scene::createSceneFromFile(const std::string &scene_file)
 	{
-		// temporary hard coded scene
-		_primitives.push_back(std::make_shared<RayTracer::Sphere> (Math::Point3D(40, 40, 60), RayTracer::Material(RayTracer::Color::Red), 25.0));
-		_primitives.push_back(std::make_shared<RayTracer::Sphere> (Math::Point3D(-40, 40, 60), RayTracer::Material(RayTracer::Color::Green), 25.0));
-		_primitives.push_back(std::make_shared<RayTracer::Plane> (Math::Point3D(0, 0, 0), RayTracer::Material(RayTracer::Color::Blue), Math::Vec3(0, 1, 0)));
-		_primitives.push_back(std::make_shared<RayTracer::Plane> (Math::Point3D(100, 0, 0), RayTracer::Material((RayTracer::Color) {1,0,1,1}), Math::Vec3(-1, 0, 0)));
-		_primitives.push_back(std::make_shared<RayTracer::Plane> (Math::Point3D(0, 80, 0), RayTracer::Material(RayTracer::Color::Blue), Math::Vec3(0, -1, 0)));
-		_primitives.push_back(std::make_shared<RayTracer::Plane> (Math::Point3D(-100, 0, 0), RayTracer::Material((RayTracer::Color) {1,0,1,1}), Math::Vec3(1, 0, 0)));
-		_primitives.push_back(std::make_shared<RayTracer::Plane> (Math::Point3D(0, 0, 100), RayTracer::Material((RayTracer::Color) {0,1,1,1}), Math::Vec3(0, 0, -1)));
+		libconfig::Config cfg;
 
-		_lights.push_back(std::make_shared<RayTracer::Ambiant> (Math::Vec3(1, 0.95, 0.9), 0.4));
-		_lights.push_back(std::make_shared<RayTracer::Directional> (Math::Vec3(1, 0.95, 0.9), Math::Vec3(1,1,0)));
-		_lights.push_back(std::make_shared<RayTracer::Point> (Math::Vec3(1, 0.95, 0.9), Math::Point3D(0, 40, 60), 1, 0, 0));
-		
-		Math::Point3D camera_origin(0, 20, -100);
-		double aspect_ratio = WIDTH / HEIGHT;
+		try {
+			printf("Opening scene file: %s\n", scene_file.c_str());
+	        cfg.readFile(scene_file);
+	    } catch(const libconfig::FileIOException &fioex) {
+	        std::cerr << "I/O error while reading file." << std::endl;
+	        exit(84);
+	    } catch(const libconfig::ParseException &pex) {
+	        std::cerr << "Parse error at " << pex.getFile() 
+	                  << ":" << pex.getLine() << " - " << pex.getError() 
+	                  << std::endl;
+	        exit(84);
+	    }
+
+	    try {
+	    	const libconfig::Setting& root = cfg.getRoot()["scene"];
+	    	if (root.exists("primitives")) {
+		    	parsePrimitivesFromCfg(root["primitives"]);
+			}
+			if (root.exists("lights")) {
+		    	parseLightsFromCfg(root["lights"]);
+			}
+	    } catch(const libconfig::SettingNotFoundException &nfex) {
+	        std::cerr << "No 'window.width' setting in config file." << std::endl;
+	    }
+
+	    Math::Point3D camera_origin(0, 20, -100);
+		double aspect_ratio = 1920.0 / 1080.0;
 	    double fov = 90.0;
 
 		_camera = RayTracer::Camera (camera_origin, fov, aspect_ratio);
-
-		// end of temp scene
 	}
 
-	void createSceneFromFile(const std::string &scene_file)
+	void Scene::parsePrimitivesFromCfg(const libconfig::Setting& primitives)
 	{
-		printf("%s\n", scene_file.c_str());
+		if (primitives.exists("spheres")) {
+			const libconfig::Setting& spheres = primitives["spheres"];
+
+			int spheresCount = spheres.getLength();
+
+			for (int i = 0; i < spheresCount; ++i) {
+		    	_primitives.push_back(FactoryPrim::createPrimitive("sphere", spheres[i]));
+			}
+		}
+
+		if (primitives.exists("planes")) {
+			const libconfig::Setting& planes = primitives["planes"];
+
+			int planesCount = planes.getLength();
+
+			for (int i = 0; i < planesCount; ++i) {
+		    	_primitives.push_back(FactoryPrim::createPrimitive("plane", planes[i]));
+			}
+		}
+	}
+
+	void Scene::parseLightsFromCfg(const libconfig::Setting& lights)
+	{
+		if (lights.exists("point")) {
+			const libconfig::Setting& point = lights["point"];
+
+			int pointCount = point.getLength();
+
+			for (int i = 0; i < pointCount; ++i) {
+		    	_lights.push_back(FactoryLight::createLights("point", point[i]));
+			}
+		}
+
+		if (lights.exists("directional")) {
+			const libconfig::Setting& directional = lights["directional"];
+
+			int directionalCount = directional.getLength();
+
+			for (int i = 0; i < directionalCount; ++i) {
+		    	_lights.push_back(FactoryLight::createLights("directional", directional[i]));
+			}
+		}
+		if (lights.exists("ambiant")) {
+			const libconfig::Setting& ambiant = lights["ambiant"];
+
+		    _lights.push_back(FactoryLight::createLights("ambiant", ambiant));
+		}
 	}
 
 	std::vector<std::shared_ptr<RayTracer::IPrimitives>> Scene::getPrimitives(void)
