@@ -11,20 +11,23 @@ namespace RayTracer
 	void Simulation::startSimulation(void)
 	{
 		_mainScene.createSceneFromFile(_currentSceneFile);
-		std::vector<std::vector<std::string>> screen;
+		std::vector<std::vector<std::string>> pixels;
 
 		std::vector<std::shared_ptr<RayTracer::IPrimitives>> allPrimitives = _mainScene.getPrimitives();
 		std::vector<std::shared_ptr<RayTracer::ILights>> allLights = _mainScene.getLights();
 		
 		RayTracer::Camera cam = _mainScene.getCamera();
 
-		for (double y = 0; y < HEIGHT; ++y)
+		double width = cam.getWidth();
+		double height = cam.getHeight();
+
+		for (double y = 0; y < height; ++y)
 		{
-			std::vector<std::string> lignes;
-			for (double x = 0; x < WIDTH; ++x)
+			std::vector<std::string> ligne;
+			for (double x = 0; x < width; ++x)
 			{
-				double u = x / WIDTH;
-				double v = y / HEIGHT;
+				double u = x / width;
+				double v = y / height;
 				RayTracer::Ray ray = cam.ray(u, v);
 				RayTracer::HitRecord closestHit;
 
@@ -44,15 +47,19 @@ namespace RayTracer
 					}
 				}
 
-				lignes.push_back(ConvertColorToString(closestHit.getMaterial().getColor() * totalLight));
+				ligne.push_back(ConvertColorToString(closestHit.getMaterial().getColor() * totalLight));
 			}
-			screen.insert(screen.begin(), lignes);
+			pixels.insert(pixels.begin(), ligne);
 		}
+		writeColorsToPPM(pixels, width, height);
+	}
 
-		std::ofstream MyFile("test.ppm", std::ofstream::out);
+	void Simulation::writeColorsToPPM(const std::vector<std::vector<std::string>> &pixels, double width, double height)
+	{
+		std::ofstream MyFile("screenshots/test.ppm", std::ofstream::out);
 
-		MyFile << "P3\n1920 1080\n255\n\n";
-		for (auto colone : screen) {
+		MyFile << "P3\n" << int(width) << " " << int(height) << "\n255\n\n";
+		for (auto colone : pixels) {
 			for (auto chr : colone) {
 				MyFile << chr;
 			}

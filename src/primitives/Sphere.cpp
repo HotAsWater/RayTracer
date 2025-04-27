@@ -18,15 +18,9 @@ namespace RayTracer
 
         _radius = Utils::readSettingAsDouble(setting["r"]);
 
-        printf("radius of new sphere is %.2f\n", _radius);
-
         _origin = (Math::Point3D) {Utils::readSettingAsDouble(origin["x"]),
 					Utils::readSettingAsDouble(origin["y"]),
 					Utils::readSettingAsDouble(origin["z"])};
-
-		printf("origin %.2f %.2f %.2f\n", Utils::readSettingAsDouble(origin["x"]),
-					Utils::readSettingAsDouble(origin["y"]),
-					Utils::readSettingAsDouble(origin["z"]));
 
         RayTracer::Color color = (RayTracer::Color) {Utils::readSettingAsDouble(rgba["r"]),
 								Utils::readSettingAsDouble(rgba["g"]),

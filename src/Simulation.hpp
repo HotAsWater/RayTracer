@@ -18,6 +18,7 @@ namespace RayTracer
 
 		void startSimulation(void);
 		std::string ConvertColorToString(const RayTracer::Color &color);
+		void writeColorsToPPM(const std::vector<std::vector<std::string>> &pixels, double width, double height);
 	protected:
 	};
 }

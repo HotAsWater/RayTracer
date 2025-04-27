@@ -11,16 +11,22 @@ namespace RayTracer
 	        cfg.readFile(scene_file);
 	    } catch(const libconfig::FileIOException &fioex) {
 	        std::cerr << "I/O error while reading file." << std::endl;
-	        exit(84);
+	        throw(84);
 	    } catch(const libconfig::ParseException &pex) {
 	        std::cerr << "Parse error at " << pex.getFile() 
 	                  << ":" << pex.getLine() << " - " << pex.getError() 
 	                  << std::endl;
-	        exit(84);
+	        throw(84);
 	    }
 
 	    try {
 	    	const libconfig::Setting& root = cfg.getRoot()["scene"];
+	    	if (root.exists("camera")) {
+		    	_camera = (RayTracer::Camera) {(root["camera"])};
+			} else {
+				// need to specify no camera in scene
+				throw(84);
+			}
 	    	if (root.exists("primitives")) {
 		    	parsePrimitivesFromCfg(root["primitives"]);
 			}
@@ -30,12 +36,6 @@ namespace RayTracer
 	    } catch(const libconfig::SettingNotFoundException &nfex) {
 	        std::cerr << "No 'window.width' setting in config file." << std::endl;
 	    }
-
-	    Math::Point3D camera_origin(0, 20, -100);
-		double aspect_ratio = 1920.0 / 1080.0;
-	    double fov = 90.0;
-
-		_camera = RayTracer::Camera (camera_origin, fov, aspect_ratio);
 	}
 
 	void Scene::parsePrimitivesFromCfg(const libconfig::Setting& primitives)

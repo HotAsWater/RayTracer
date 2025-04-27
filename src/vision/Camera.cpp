@@ -2,12 +2,33 @@
 
 namespace RayTracer
 {
-	Camera::Camera(const Math::Point3D &origin, double fov, double aspect_ratio)
-    : _origin(origin), _fov(fov), _aspect_ratio(aspect_ratio)
+	Camera::Camera(const Math::Point3D &origin, double width, double height, double fov)
+    : _origin(origin), _width(width), _height(height), _fov(fov)
+    {
+        createCameraScreen();
+    }
+
+    Camera::Camera(const libconfig::Setting& camera)
+    {
+        const auto &setOrigin = camera["origin"];
+        const auto &resolution = camera["resolution"];
+
+        _origin = (Math::Point3D) {Utils::readSettingAsDouble(setOrigin["x"]),
+                Utils::readSettingAsDouble(setOrigin["y"]),
+                Utils::readSettingAsDouble(setOrigin["z"])};
+
+        _width = Utils::readSettingAsDouble(resolution["width"]);
+        _height = Utils::readSettingAsDouble(resolution["height"]);
+        _fov = Utils::readSettingAsDouble(camera["fov"]);
+
+        createCameraScreen();
+    }
+
+    void Camera::createCameraScreen(void)
     {
         double theta = _fov * M_PI / 180.0;
         double half_height = tan(theta / 2.0);
-        double half_width = _aspect_ratio * half_height;
+        double half_width = (_width / _height) * half_height;
 
         Math::Vec3 _horizontal = Math::Vec3(2 * half_width, 0.0, 0.0);
         Math::Vec3 _vertical = Math::Vec3(0.0, 2 * half_height, 0.0);
@@ -18,5 +39,15 @@ namespace RayTracer
 
     RayTracer::Ray Camera::ray(double u, double v) {
         return RayTracer::Ray(_origin, (_screen.pointAt(u, v) - _origin).normalize());
+    }
+
+    double Camera::getWidth(void) const
+    {
+        return _width;
+    }
+
+    double Camera::getHeight(void) const
+    {
+        return _height;
     }
 }
