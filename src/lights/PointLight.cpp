@@ -1,4 +1,5 @@
 #include "PointLight.hpp"
+#include "../primitives/IPrimitives.hpp"
 
 namespace RayTracer
 {
@@ -24,8 +25,18 @@ namespace RayTracer
 		_quadratic = Utils::readSettingAsDouble(setting["quadratic"]);
 	}
 
-	Math::Vec3 Point::computeLightContribution(const RayTracer::HitRecord &hitRecord) const
+	Math::Vec3 Point::computeLightContribution(const RayTracer::HitRecord &hitRecord, const std::vector<std::shared_ptr<IPrimitives>>& primitives) const
 	{
+		RayTracer::Ray shadowRay(hitRecord.getHitPoint(), (_origin - hitRecord.getHitPoint()));
+						
+		for (auto prim : primitives) {
+			if (prim.get() == hitRecord.getHitObject()) { continue; }
+			RayTracer::HitRecord primHit;
+			if (prim->hit(shadowRay, primHit) && primHit.getT() < 1 && primHit.getT() > 0) {
+				return (Math::Vec3) {0,0,0};
+			}
+		}
+
 		Math::Vec3 lightDir = (_origin - hitRecord.getHitPoint()).normalize();
 	    double diffuse = std::max((double) {0.0}, hitRecord.getNormal().dot(lightDir));
 	    double distance = (_origin - hitRecord.getHitPoint()).getLength();

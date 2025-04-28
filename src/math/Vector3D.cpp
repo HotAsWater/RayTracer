@@ -30,6 +30,11 @@ namespace Math
 	    return _x * other._x + _y * other._y + _z * other._z;
 	}
 
+	Vec3 Vec3::getReverse(void) const
+	{
+		return (Vec3) {-_x, -_y, -_z};
+	}
+
 	Vec3 Vec3::normalize(void) const
 	{
 		double length = getLength();

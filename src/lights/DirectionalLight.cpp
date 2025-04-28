@@ -1,4 +1,5 @@
 #include "DirectionalLight.hpp"
+#include "../primitives/IPrimitives.hpp"
 
 namespace RayTracer
 {
@@ -19,10 +20,20 @@ namespace RayTracer
 					Utils::readSettingAsDouble(direction["z"])};
 	}
 
-	Math::Vec3 Directional::computeLightContribution(const RayTracer::HitRecord &hitRecord) const
+	Math::Vec3 Directional::computeLightContribution(const RayTracer::HitRecord &hitRecord, const std::vector<std::shared_ptr<IPrimitives>> &primitives) const
 	{
-		Math::Vec3 lightDir = _direction.normalize();
-	    
+		RayTracer::Ray shadowRay(hitRecord.getHitPoint(), _direction.getReverse());
+						
+		for (auto prim : primitives) {
+			if (prim.get() == hitRecord.getHitObject()) { continue; }
+			RayTracer::HitRecord primHit;
+			if (prim->hit(shadowRay, primHit)) {
+				return (Math::Vec3) {0,0,0};
+			}
+		}
+
+		Math::Vec3 lightDir = _direction.getReverse().normalize();
+
 	    double diffuse = std::max((double) {0.0}, hitRecord.getNormal().dot(lightDir));
 
 	    return _color * diffuse;

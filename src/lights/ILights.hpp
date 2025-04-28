@@ -14,7 +14,8 @@ namespace RayTracer
 	public:
 		virtual ~ILights() = default;
 
-		virtual Math::Vec3 computeLightContribution(const RayTracer::HitRecord &hitRecord) const = 0; // change the return value to a class stocking all info needed or params
+		virtual Math::Vec3 computeLightContribution(const RayTracer::HitRecord &hitRecord, const std::vector<std::shared_ptr<IPrimitives>>& primitives) const = 0;
+		virtual Math::Vec3 computeLightContribution(void) const = 0;
 	protected:
 	};
 }

@@ -14,6 +14,10 @@ namespace RayTracer
 		Math::Vec3 getColor(void) const;
 
 		void setColor(const Math::Vec3 &color);
+
+		virtual Math::Vec3 computeLightContribution(const RayTracer::HitRecord &hitRecord, const std::vector<std::shared_ptr<IPrimitives>>& primitives) const override;
+		
+		virtual Math::Vec3 computeLightContribution(void) const override;
 	protected:
 		Math::Vec3 _color;
 	};

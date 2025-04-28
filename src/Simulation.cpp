@@ -1,7 +1,5 @@
 #include "Simulation.hpp"
-
-#define WIDTH 1920.0
-#define HEIGHT 1080.0
+#include <typeinfo>
 
 namespace RayTracer
 {
@@ -12,9 +10,6 @@ namespace RayTracer
 	{
 		_mainScene.createSceneFromFile(_currentSceneFile);
 		std::vector<std::vector<std::string>> pixels;
-
-		std::vector<std::shared_ptr<RayTracer::IPrimitives>> allPrimitives = _mainScene.getPrimitives();
-		std::vector<std::shared_ptr<RayTracer::ILights>> allLights = _mainScene.getLights();
 		
 		RayTracer::Camera cam = _mainScene.getCamera();
 
@@ -32,7 +27,7 @@ namespace RayTracer
 				RayTracer::HitRecord closestHit;
 
 				bool shapeHit = false;
-				for (auto prim : allPrimitives) {
+				for (auto prim : _mainScene.getPrimitives()) {
 					RayTracer::HitRecord tmpRecord;
 					if (prim->hit(ray, tmpRecord) && tmpRecord.getT() < closestHit.getT()) {
 						closestHit = tmpRecord;
@@ -42,8 +37,8 @@ namespace RayTracer
 
 				Math::Vec3 totalLight = {0,0,0};
 				if (shapeHit) {
-					for (auto light : allLights) {
-						totalLight += light->computeLightContribution(closestHit);
+					for (auto light : _mainScene.getLights()) {
+						totalLight += light->computeLightContribution(closestHit, _mainScene.getPrimitives());
 					}
 				}
 

@@ -8,17 +8,16 @@ namespace RayTracer
 	Ambiant::Ambiant(const libconfig::Setting& setting)
 	{
 		const auto &color = setting["rgb"];
-		const auto &direction = setting["direction"];
 
         _color = (Math::Vec3) {Utils::readSettingAsDouble(color["r"]),
 				Utils::readSettingAsDouble(color["g"]),
 				Utils::readSettingAsDouble(color["b"])};
 
-        _ambiant = Utils::readSettingAsDouble(direction["power"]);
+        _ambiant = Utils::readSettingAsDouble(setting["power"]);
 	}
 
-	Math::Vec3 Ambiant::computeLightContribution(const RayTracer::HitRecord &hitRecord) const
+	Math::Vec3 Ambiant::computeLightContribution(void) const
 	{
-		return _color * _ambiant + (0 * hitRecord.getT());
+		return _color * _ambiant;
 	}
 }

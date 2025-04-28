@@ -45,6 +45,7 @@ namespace RayTracer
 			    hitRecord.setHitPoint(ray.pointForT(t));
 			    hitRecord.setMaterial(_material);
 			    hitRecord.setFaceNormal(ray, _normal.normalize());
+			    hitRecord.setHitObject(const_cast <RayTracer::IPrimitives *> (reinterpret_cast<const RayTracer::IPrimitives *> (this)));
 		    	return true;
 		    }
 		}

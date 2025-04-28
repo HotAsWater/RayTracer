@@ -11,7 +11,7 @@ namespace RayTracer
 		Ambiant(const Math::Vec3 &color, double ambiant);
 		Ambiant(const libconfig::Setting& setting);
 
-		Math::Vec3 computeLightContribution(const RayTracer::HitRecord &hitRecord) const override;
+		Math::Vec3 computeLightContribution(void) const override;
 	protected:
 	};
 }
