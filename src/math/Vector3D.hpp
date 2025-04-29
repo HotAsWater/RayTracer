@@ -26,6 +26,7 @@ namespace Math
 
 		double getLength(void) const;
 		double dot(const Vec3 &other) const;
+		double dot(const Point3D &other) const;
 		Vec3 getReverse(void) const;
 
 		Vec3 normalize(void) const;

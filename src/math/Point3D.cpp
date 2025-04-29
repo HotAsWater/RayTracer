@@ -21,6 +21,16 @@ namespace Math
     void Point3D::setY(double y) {_y = y;}
     void Point3D::setZ(double z) {_z = z;}
 
+    double Point3D::dot(const Vec3 &other) const
+    {
+    	return _x * other.getX() + _y * other.getY() + _z * other.getZ();
+    }
+	
+	double Point3D::dot(const Point3D &other) const
+	{
+		return _x * other._z + _y * other._y + _z * other._z;
+	}
+
 	Point3D Point3D::operator+(const Vec3& other) const
 	{
 		return Point3D(_x + other.getX(), _y + other.getY(), _z + other.getZ());

@@ -2,6 +2,7 @@
 
 #include "Sphere.hpp"
 #include "Plane.hpp"
+#include "Cylinder.hpp"
 
 namespace RayTracer
 {

@@ -6,9 +6,10 @@ namespace RayTracer
 	{
 		if (primType == "sphere") {
 			return std::make_shared<RayTracer::Sphere> (setting);
-		}
-		if (primType == "plane") {
+		} else if (primType == "plane") {
 			return std::make_shared<RayTracer::Plane> (setting);
+		} else if (primType == "cylinder") {
+			return std::make_shared<RayTracer::Cylinder> (setting);
 		}
 		return nullptr;
 	}

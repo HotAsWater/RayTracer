@@ -1,4 +1,5 @@
 #include "Vector3D.hpp"
+#include "Point3D.hpp"
 
 namespace Math
 {
@@ -28,6 +29,11 @@ namespace Math
 	double Vec3::dot(const Vec3& other) const
 	{
 	    return _x * other._x + _y * other._y + _z * other._z;
+	}
+
+	double Vec3::dot(const Point3D &other) const
+	{
+		return _x * other.getX() + _y * other.getY() + _z * other.getZ();
 	}
 
 	Vec3 Vec3::getReverse(void) const

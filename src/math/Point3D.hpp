@@ -20,6 +20,9 @@ namespace Math
 		void setY(double y);
 		void setZ(double z);
 
+		double dot(const Vec3 &other) const;
+		double dot(const Point3D &other) const;
+
 		Point3D operator+(const Vec3& other) const;
 
 		Vec3 operator-(const Point3D& other) const;

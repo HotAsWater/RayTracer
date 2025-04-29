@@ -59,6 +59,16 @@ namespace RayTracer
 		    	_primitives.push_back(FactoryPrim::createPrimitive("plane", planes[i]));
 			}
 		}
+
+		if (primitives.exists("cylinders")) {
+			const libconfig::Setting& cylinders = primitives["cylinders"];
+
+			int cylindersCount = cylinders.getLength();
+
+			for (int i = 0; i < cylindersCount; ++i) {
+		    	_primitives.push_back(FactoryPrim::createPrimitive("cylinder", cylinders[i]));
+			}
+		}
 	}
 
 	void Scene::parseLightsFromCfg(const libconfig::Setting& lights)
