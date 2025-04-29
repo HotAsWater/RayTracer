@@ -26,6 +26,7 @@ UTILS		=	./src/utils/
 SRC 		= 	$(PRIMITIVES)FactoryPrimitives.cpp \
 				$(PRIMITIVES)APrimitives.cpp \
 				$(PRIMITIVES)Cylinder.cpp \
+				$(PRIMITIVES)Disk.cpp \
 				$(PRIMITIVES)Sphere.cpp \
 				$(PRIMITIVES)Plane.cpp \
 				$(VISION)Camera.cpp \

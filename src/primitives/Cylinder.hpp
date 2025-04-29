@@ -1,6 +1,7 @@
 #pragma once
 
 #include "APrimitives.hpp"
+#include "Disk.hpp"
 
 namespace RayTracer
 {
@@ -9,6 +10,8 @@ namespace RayTracer
 		double _radius;
 		Math::Vec3 _direction;
 		double _maxT;
+		RayTracer::Disk _originDisk;
+		RayTracer::Disk _endDisk;
 		bool _isInfinite;
 	public:
 		Cylinder(const Math::Point3D &origin, const RayTracer::Material &material, double radius, Math::Vec3 direction, double maxT, bool isInfinite);

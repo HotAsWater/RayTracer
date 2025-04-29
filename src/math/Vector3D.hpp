@@ -25,6 +25,7 @@ namespace Math
 	    void setZ(double z);
 
 		double getLength(void) const;
+		double lengthSquared(void) const;
 		double dot(const Vec3 &other) const;
 		double dot(const Point3D &other) const;
 		Vec3 getReverse(void) const;

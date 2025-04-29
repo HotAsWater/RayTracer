@@ -10,6 +10,8 @@ namespace RayTracer
 			return std::make_shared<RayTracer::Plane> (setting);
 		} else if (primType == "cylinder") {
 			return std::make_shared<RayTracer::Cylinder> (setting);
+		} else if (primType == "disk") {
+			return std::make_shared<RayTracer::Disk> (setting);
 		}
 		return nullptr;
 	}

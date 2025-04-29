@@ -8,6 +8,10 @@ namespace RayTracer
 		if (radius <= 0.0f) {
     		throw std::invalid_argument("Cylinder radius must be positive");
 		}
+
+		_originDisk = (RayTracer::Disk) {_origin, _material, _radius, -_direction.normalize()};
+		
+		_endDisk = (RayTracer::Disk) {_origin + (_direction * _maxT), _material, _radius, _direction.normalize()};
 	}
 
 	Cylinder::Cylinder(const libconfig::Setting& setting)
@@ -45,6 +49,10 @@ namespace RayTracer
 					Utils::readSettingAsDouble(material["specular"]),
 					Utils::readSettingAsDouble(material["ambient"]),
 					Utils::readSettingAsDouble(material["shininess"])};
+
+		_originDisk = (RayTracer::Disk) {_origin, _material, _radius, -_direction.normalize()};
+		
+		_endDisk = (RayTracer::Disk) {_origin + (_direction * _maxT), _material, _radius, _direction.normalize()};
 	}
 
 	bool Cylinder::hit(const Ray &ray, RayTracer::HitRecord &hitRecord) const {
@@ -81,6 +89,9 @@ namespace RayTracer
 
 	    if (!_isInfinite) {
 	        if (m < 0 || m > _maxT) {
+	        	if (_originDisk.hit(ray, hitRecord) || _endDisk.hit(ray, hitRecord)) {
+	        		return true;
+	        	}
 	            return false;
 	        }
 	    }
@@ -95,7 +106,6 @@ namespace RayTracer
 	    hitRecord.setMaterial(_material);
 	    hitRecord.setFaceNormal(ray, normal);
 	    hitRecord.setHitObject(const_cast<RayTracer::IPrimitives *>(reinterpret_cast<const RayTracer::IPrimitives *>(this)));
-
 	    return true;
 	}
 

@@ -26,6 +26,11 @@ namespace Math
 		return std::sqrt(_x * _x + _y * _y + _z * _z);
 	}
 
+	double Vec3::lengthSquared(void) const
+	{
+		return (_x * _x + _y * _y + _z * _z);
+	}
+
 	double Vec3::dot(const Vec3& other) const
 	{
 	    return _x * other._x + _y * other._y + _z * other._z;
