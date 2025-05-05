@@ -23,10 +23,10 @@ namespace RayTracer
 	Math::Vec3 Directional::computeLightContribution(const RayTracer::HitRecord &hitRecord, const std::vector<std::shared_ptr<IPrimitives>> &primitives) const
 	{
 		RayTracer::Ray shadowRay(hitRecord.getHitPoint(), _direction.getReverse());
-						
+				
+		RayTracer::HitRecord primHit;		
 		for (const auto &prim : primitives) {
 			if (prim.get() == hitRecord.getHitObject()) { continue; }
-			RayTracer::HitRecord primHit;
 			if (prim->hit(shadowRay, primHit) && primHit.getT() > 0) {
 				return (Math::Vec3) {0,0,0};
 			}
