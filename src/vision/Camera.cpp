@@ -13,13 +13,13 @@ namespace RayTracer
         const auto &setOrigin = camera["origin"];
         const auto &resolution = camera["resolution"];
 
-        _origin = (Math::Point3D) {Utils::readSettingAsDouble(setOrigin["x"]),
-                Utils::readSettingAsDouble(setOrigin["y"]),
-                Utils::readSettingAsDouble(setOrigin["z"])};
+        _origin = (Math::Point3D) {Utils::Util::readSettingAsDouble(setOrigin["x"]),
+                Utils::Util::readSettingAsDouble(setOrigin["y"]),
+                Utils::Util::readSettingAsDouble(setOrigin["z"])};
 
-        _width = Utils::readSettingAsDouble(resolution["width"]);
-        _height = Utils::readSettingAsDouble(resolution["height"]);
-        _fov = Utils::readSettingAsDouble(camera["fov"]);
+        _width = Utils::Util::readSettingAsDouble(resolution["width"]);
+        _height = Utils::Util::readSettingAsDouble(resolution["height"]);
+        _fov = Utils::Util::readSettingAsDouble(camera["fov"]);
 
         createCameraScreen();
     }

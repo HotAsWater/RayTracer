@@ -9,11 +9,11 @@ namespace RayTracer
 	{
 		const auto &color = setting["rgb"];
 
-        _color = (Math::Vec3) {Utils::readSettingAsDouble(color["r"]),
-				Utils::readSettingAsDouble(color["g"]),
-				Utils::readSettingAsDouble(color["b"])};
+        _color = (Math::Vec3) {Utils::Util::readSettingAsDouble(color["r"]),
+				Utils::Util::readSettingAsDouble(color["g"]),
+				Utils::Util::readSettingAsDouble(color["b"])};
 
-        _ambiant = Utils::readSettingAsDouble(setting["power"]);
+        _ambiant = Utils::Util::readSettingAsDouble(setting["power"]);
 	}
 
 	Math::Vec3 Ambiant::computeLightContribution(void) const

@@ -11,18 +11,18 @@ namespace RayTracer
 		const auto &color = setting["rgb"];
 		const auto &origin = setting["origin"];
 
-        _origin = (Math::Point3D) {Utils::readSettingAsDouble(origin["x"]),
-					Utils::readSettingAsDouble(origin["y"]),
-					Utils::readSettingAsDouble(origin["z"])};
+        _origin = (Math::Point3D) {Utils::Util::readSettingAsDouble(origin["x"]),
+					Utils::Util::readSettingAsDouble(origin["y"]),
+					Utils::Util::readSettingAsDouble(origin["z"])};
 
 
-        _color = (Math::Vec3) {Utils::readSettingAsDouble(color["r"]),
-				Utils::readSettingAsDouble(color["g"]),
-				Utils::readSettingAsDouble(color["b"])};
+        _color = (Math::Vec3) {Utils::Util::readSettingAsDouble(color["r"]),
+				Utils::Util::readSettingAsDouble(color["g"]),
+				Utils::Util::readSettingAsDouble(color["b"])};
 
-		_constant = Utils::readSettingAsDouble(setting["constant"]);
-		_linear = Utils::readSettingAsDouble(setting["linear"]);
-		_quadratic = Utils::readSettingAsDouble(setting["quadratic"]);
+		_constant = Utils::Util::readSettingAsDouble(setting["constant"]);
+		_linear = Utils::Util::readSettingAsDouble(setting["linear"]);
+		_quadratic = Utils::Util::readSettingAsDouble(setting["quadratic"]);
 	}
 
 	Math::Vec3 Point::computeLightContribution(const RayTracer::HitRecord &hitRecord, const std::vector<std::shared_ptr<IPrimitives>>& primitives) const

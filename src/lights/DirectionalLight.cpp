@@ -11,13 +11,13 @@ namespace RayTracer
 		const auto &color = setting["rgb"];
 		const auto &direction = setting["direction"];
 
-        _color = (Math::Vec3) {Utils::readSettingAsDouble(color["r"]),
-				Utils::readSettingAsDouble(color["g"]),
-				Utils::readSettingAsDouble(color["b"])};
+        _color = (Math::Vec3) {Utils::Util::readSettingAsDouble(color["r"]),
+				Utils::Util::readSettingAsDouble(color["g"]),
+				Utils::Util::readSettingAsDouble(color["b"])};
 
-        _direction = (Math::Vec3) {Utils::readSettingAsDouble(direction["x"]),
-					Utils::readSettingAsDouble(direction["y"]),
-					Utils::readSettingAsDouble(direction["z"])};
+        _direction = (Math::Vec3) {Utils::Util::readSettingAsDouble(direction["x"]),
+					Utils::Util::readSettingAsDouble(direction["y"]),
+					Utils::Util::readSettingAsDouble(direction["z"])};
 	}
 
 	Math::Vec3 Directional::computeLightContribution(const RayTracer::HitRecord &hitRecord, const std::vector<std::shared_ptr<IPrimitives>> &primitives) const
@@ -27,7 +27,7 @@ namespace RayTracer
 		for (auto prim : primitives) {
 			if (prim.get() == hitRecord.getHitObject()) { continue; }
 			RayTracer::HitRecord primHit;
-			if (prim->hit(shadowRay, primHit)) {
+			if (prim->hit(shadowRay, primHit) && primHit.getT() > 0) {
 				return (Math::Vec3) {0,0,0};
 			}
 		}

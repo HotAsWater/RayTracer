@@ -10,25 +10,32 @@ namespace RayTracer
 	{
 		_mainScene.createSceneFromFile(_currentSceneFile);
 		std::vector<std::vector<std::string>> pixels;
+		std::vector<std::string> ligne;
 		
 		RayTracer::Camera cam = _mainScene.getCamera();
 
 		double width = cam.getWidth();
 		double height = cam.getHeight();
 
+		const auto &prims = _mainScene.getPrimitives();
+		const auto &lights = _mainScene.getLights();
+
+		RayTracer::HitRecord closestHit;
+		RayTracer::HitRecord tmpRecord;
+		
+		double u;
+		double v;
 		for (double y = 0; y < height; ++y)
 		{
-			std::vector<std::string> ligne;
 			for (double x = 0; x < width; ++x)
 			{
-				double u = x / width;
-				double v = y / height;
+				u = x / width;
+				v = y / height;
 				RayTracer::Ray ray = cam.ray(u, v);
-				RayTracer::HitRecord closestHit;
+				closestHit.setT(DBL_MAX);
 
 				bool shapeHit = false;
-				for (auto prim : _mainScene.getPrimitives()) {
-					RayTracer::HitRecord tmpRecord;
+				for (const auto &prim : prims) {
 					if (prim->hit(ray, tmpRecord) && tmpRecord.getT() < closestHit.getT()) {
 						closestHit = tmpRecord;
 						shapeHit = true;
@@ -37,14 +44,15 @@ namespace RayTracer
 
 				Math::Vec3 totalLight = {0,0,0};
 				if (shapeHit) {
-					for (auto light : _mainScene.getLights()) {
-						totalLight += light->computeLightContribution(closestHit, _mainScene.getPrimitives());
+					for (const auto &light : lights) {
+						totalLight += light->computeLightContribution(closestHit, prims);
 					}
 				}
 
 				ligne.push_back(ConvertColorToString(closestHit.getMaterial().getColor() * totalLight));
 			}
 			pixels.insert(pixels.begin(), ligne);
+			ligne.clear();
 		}
 		writeColorsToPPM(pixels, width, height);
 	}

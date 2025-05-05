@@ -17,27 +17,27 @@ namespace RayTracer
 		const auto &material = setting["material"];
 		const auto &rgba = material["rgba"];
 
-		_radius = Utils::readSettingAsDouble(setting["r"]);
+		_radius = Utils::Util::readSettingAsDouble(setting["r"]);
 
-        _origin = (Math::Point3D) {Utils::readSettingAsDouble(origin["x"]),
-					Utils::readSettingAsDouble(origin["y"]),
-					Utils::readSettingAsDouble(origin["z"])};
+        _origin = (Math::Point3D) {Utils::Util::readSettingAsDouble(origin["x"]),
+					Utils::Util::readSettingAsDouble(origin["y"]),
+					Utils::Util::readSettingAsDouble(origin["z"])};
 
-		_normal = (Math::Vec3) {Utils::readSettingAsDouble(normal["x"]),
-				Utils::readSettingAsDouble(normal["y"]),
-				Utils::readSettingAsDouble(normal["z"])};
+		_normal = (Math::Vec3) {Utils::Util::readSettingAsDouble(normal["x"]),
+				Utils::Util::readSettingAsDouble(normal["y"]),
+				Utils::Util::readSettingAsDouble(normal["z"])};
 
-        RayTracer::Color color = (RayTracer::Color) {Utils::readSettingAsDouble(rgba["r"]),
-								Utils::readSettingAsDouble(rgba["g"]),
-								Utils::readSettingAsDouble(rgba["b"]),
-								Utils::readSettingAsDouble(rgba["a"])};
+        RayTracer::Color color = (RayTracer::Color) {Utils::Util::readSettingAsDouble(rgba["r"]),
+								Utils::Util::readSettingAsDouble(rgba["g"]),
+								Utils::Util::readSettingAsDouble(rgba["b"]),
+								Utils::Util::readSettingAsDouble(rgba["a"])};
 
         _material = (RayTracer::Material) {color,
-					Utils::readSettingAsDouble(material["roughness"]),
-					Utils::readSettingAsDouble(material["metallic"]),
-					Utils::readSettingAsDouble(material["specular"]),
-					Utils::readSettingAsDouble(material["ambient"]),
-					Utils::readSettingAsDouble(material["shininess"])};
+					Utils::Util::readSettingAsDouble(material["roughness"]),
+					Utils::Util::readSettingAsDouble(material["metallic"]),
+					Utils::Util::readSettingAsDouble(material["specular"]),
+					Utils::Util::readSettingAsDouble(material["ambient"]),
+					Utils::Util::readSettingAsDouble(material["shininess"])};
 	}
 
 	bool Disk::hit(const Ray &ray, RayTracer::HitRecord &hitRecord) const {

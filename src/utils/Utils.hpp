@@ -4,5 +4,8 @@
 
 namespace Utils
 {
-	double readSettingAsDouble(const libconfig::Setting& setting);
+	class Util {
+	public:
+		static double readSettingAsDouble(const libconfig::Setting& setting);
+	};
 }

@@ -24,31 +24,31 @@ namespace RayTracer
         if (!setting.exists("t")) {
         	_isInfinite = true;
         } else {
-        	_maxT = Utils::readSettingAsDouble(setting["t"]);
+        	_maxT = Utils::Util::readSettingAsDouble(setting["t"]);
         	_isInfinite = false;
         }
 
-        _radius = Utils::readSettingAsDouble(setting["r"]);
+        _radius = Utils::Util::readSettingAsDouble(setting["r"]);
 
-        _origin = (Math::Point3D) {Utils::readSettingAsDouble(origin["x"]),
-					Utils::readSettingAsDouble(origin["y"]),
-					Utils::readSettingAsDouble(origin["z"])};
+        _origin = (Math::Point3D) {Utils::Util::readSettingAsDouble(origin["x"]),
+					Utils::Util::readSettingAsDouble(origin["y"]),
+					Utils::Util::readSettingAsDouble(origin["z"])};
 
-		_direction = (Math::Vec3) {Utils::readSettingAsDouble(direction["x"]),
-					Utils::readSettingAsDouble(direction["y"]),
-					Utils::readSettingAsDouble(direction["z"])};
+		_direction = (Math::Vec3) {Utils::Util::readSettingAsDouble(direction["x"]),
+					Utils::Util::readSettingAsDouble(direction["y"]),
+					Utils::Util::readSettingAsDouble(direction["z"])};
 
-        RayTracer::Color color = (RayTracer::Color) {Utils::readSettingAsDouble(rgba["r"]),
-								Utils::readSettingAsDouble(rgba["g"]),
-								Utils::readSettingAsDouble(rgba["b"]),
-								Utils::readSettingAsDouble(rgba["a"])};
+        RayTracer::Color color = (RayTracer::Color) {Utils::Util::readSettingAsDouble(rgba["r"]),
+								Utils::Util::readSettingAsDouble(rgba["g"]),
+								Utils::Util::readSettingAsDouble(rgba["b"]),
+								Utils::Util::readSettingAsDouble(rgba["a"])};
 
         _material = (RayTracer::Material) {color,
-					Utils::readSettingAsDouble(material["roughness"]),
-					Utils::readSettingAsDouble(material["metallic"]),
-					Utils::readSettingAsDouble(material["specular"]),
-					Utils::readSettingAsDouble(material["ambient"]),
-					Utils::readSettingAsDouble(material["shininess"])};
+					Utils::Util::readSettingAsDouble(material["roughness"]),
+					Utils::Util::readSettingAsDouble(material["metallic"]),
+					Utils::Util::readSettingAsDouble(material["specular"]),
+					Utils::Util::readSettingAsDouble(material["ambient"]),
+					Utils::Util::readSettingAsDouble(material["shininess"])};
 
 		_originDisk = (RayTracer::Disk) {_origin, _material, _radius, -_direction.normalize()};
 		

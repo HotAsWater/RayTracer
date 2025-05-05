@@ -49,8 +49,10 @@ SRC 		= 	$(PRIMITIVES)FactoryPrimitives.cpp \
 
 OBJ			=	$(SRC:.cpp=.o)
 
-all:
-	g++ $(SRC) -o $(NAME) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
+all: $(NAME)
+
+$(NAME): $(SRC)
+	g++ $^ -o $@ $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
 # 	g++ $(SRC) -o $(NAME) $(CPPFLAGS) -I/opt/homebrew/opt/sfml@2/include -L/opt/homebrew/opt/sfml@2/lib $(SFMLFLAGS)
 
 clean:
