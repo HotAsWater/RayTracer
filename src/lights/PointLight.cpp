@@ -49,3 +49,7 @@ namespace RayTracer
 	    return _color * diffuse * attenuation;
 	}
 }
+
+extern "C" std::shared_ptr<RayTracer::ILights> make_point_light(const libconfig::Setting& setting) {
+		return std::make_shared<RayTracer::Point> (setting);
+}

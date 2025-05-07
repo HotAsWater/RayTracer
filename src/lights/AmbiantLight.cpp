@@ -21,3 +21,7 @@ namespace RayTracer
 		return _color * _ambiant;
 	}
 }
+
+extern "C" std::shared_ptr<RayTracer::ILights> make_ambiant_light(const libconfig::Setting& setting) {
+		return std::make_shared<RayTracer::Ambiant> (setting);
+}

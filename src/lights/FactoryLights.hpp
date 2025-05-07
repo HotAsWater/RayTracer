@@ -1,13 +1,19 @@
 #pragma once
 
-#include "PointLight.hpp"
-#include "DirectionalLight.hpp"
-#include "AmbiantLight.hpp"
+#include "ILights.hpp"
+
+#include <map>
 
 namespace RayTracer
 {
 	class FactoryLight {
 	public:
-		static std::shared_ptr<ILights> createLights(const std::string &primType, const libconfig::Setting& setting);
+		class FactoryLightError : public RayTracer::RayTracerError {
+		public:
+			explicit FactoryLightError(const std::string& message);
+		};
+
+		static std::shared_ptr<ILights> createLights(const std::string &lightType, const libconfig::Setting& setting);
+		static bool registerLight(const std::string& lightType, std::shared_ptr<RayTracer::ILights>(*function)(const libconfig::Setting &));
 	};
 }

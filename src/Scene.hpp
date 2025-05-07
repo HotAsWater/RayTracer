@@ -7,6 +7,8 @@
 #include "primitives/APrimitives.hpp"
 #include "lights/ALights.hpp"
 
+#include "utils/DynamicPlugins.hpp"
+
 namespace RayTracer
 {
 	class Scene {
@@ -17,6 +19,9 @@ namespace RayTracer
 
 		void parsePrimitivesFromCfg(const libconfig::Setting& primitives);
 		void parseLightsFromCfg(const libconfig::Setting& lights);
+
+		void loadPrimitivesPlugins(void);
+		void loadLightsPlugins(void);
 	public:
 		class SceneError : public RayTracer::RayTracerError {
 		public:

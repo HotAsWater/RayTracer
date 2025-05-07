@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../utils/DynamicPlugins.hpp"
+#include "IPrimitives.hpp"
 
 #include <map>
 

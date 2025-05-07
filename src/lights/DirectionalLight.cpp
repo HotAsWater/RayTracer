@@ -39,3 +39,7 @@ namespace RayTracer
 	    return _color * diffuse;
 	}
 }
+
+extern "C" std::shared_ptr<RayTracer::ILights> make_directional_light(const libconfig::Setting& setting) {
+		return std::make_shared<RayTracer::Directional> (setting);
+}
