@@ -9,6 +9,7 @@ namespace RayTracer
 	void Simulation::startSimulation(void)
 	{
 		_mainScene.createSceneFromFile(_currentSceneFile);
+		
 		std::vector<std::vector<std::string>> pixels;
 		std::vector<std::string> ligne;
 		
@@ -25,16 +26,18 @@ namespace RayTracer
 		
 		double u;
 		double v;
+
 		for (double y = 0; y < height; ++y)
 		{
 			for (double x = 0; x < width; ++x)
 			{
 				u = x / width;
 				v = y / height;
+				
 				RayTracer::Ray ray = cam.ray(u, v);
 				closestHit.setT(DBL_MAX);
-
 				bool shapeHit = false;
+				
 				for (const auto &prim : prims) {
 					if (prim->hit(ray, tmpRecord) && tmpRecord.getT() < closestHit.getT()) {
 						closestHit = tmpRecord;

@@ -52,3 +52,7 @@ namespace RayTracer
 		return false;
 	}
 }
+
+extern "C" std::shared_ptr<RayTracer::IPrimitives> make_plane_prim(const libconfig::Setting& setting) {
+		return std::make_shared<RayTracer::Plane> (setting);
+}

@@ -7,6 +7,10 @@ namespace RayTracer
 	class ALights : public ILights{
 	private:
 	public:
+		class LightsError : public RayTracer::RayTracerError {
+		public:
+			explicit LightsError(const std::string& message);
+		};
 		ALights() = default;
 		ALights(const Math::Vec3 &color);
 		~ALights();

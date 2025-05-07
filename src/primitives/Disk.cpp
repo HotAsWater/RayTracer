@@ -61,3 +61,7 @@ namespace RayTracer
 		return false;
 	}
 }
+
+extern "C" std::shared_ptr<RayTracer::IPrimitives> make_disk_prim(const libconfig::Setting& setting) {
+		return std::make_shared<RayTracer::Disk> (setting);
+}

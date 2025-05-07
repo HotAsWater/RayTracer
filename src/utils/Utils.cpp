@@ -8,6 +8,6 @@ namespace Utils
 	    else if (setting.getType() == libconfig::Setting::TypeFloat)
 	        return static_cast<double>(static_cast<float>(setting));
 	    else
-	        throw std::runtime_error("Expected int or float value");
+	        throw libconfig::SettingTypeException(setting, "Expected int or float value");
 	}
 }

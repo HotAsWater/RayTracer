@@ -4,9 +4,10 @@
 #include "../material/Material.hpp"
 #include "../rays/Ray.hpp"
 #include "../rays/HitRecord.hpp"
+#include "../utils/Utils.hpp"
+#include "../error/Error.hpp"
 
 #include <libconfig.h++>
-#include "../utils/Utils.hpp"
 
 namespace RayTracer
 {

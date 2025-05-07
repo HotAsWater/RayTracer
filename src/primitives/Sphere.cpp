@@ -6,7 +6,7 @@ namespace RayTracer
 	: APrimitives(origin, material), _radius(radius)
 	{
 		if (radius <= 0.0f) {
-    		throw std::invalid_argument("Sphere radius must be positive");
+    		throw APrimitives::PrimitivesError("Sphere radius must be positive");
 		}
 	}
 
@@ -17,6 +17,10 @@ namespace RayTracer
 		const auto &rgba = material["rgba"];
 
         _radius = Utils::Util::readSettingAsDouble(setting["r"]);
+
+        if (_radius <= 0.0f) {
+    		throw APrimitives::PrimitivesError("Sphere radius must be positive");
+		}
 
         _origin = (Math::Point3D) {Utils::Util::readSettingAsDouble(origin["x"]),
 					Utils::Util::readSettingAsDouble(origin["y"]),
@@ -55,4 +59,8 @@ namespace RayTracer
 		}
 		return false;
     }
+}
+
+extern "C" std::shared_ptr<RayTracer::IPrimitives> make_sphere_prim(const libconfig::Setting& setting) {
+		return std::make_shared<RayTracer::Sphere> (setting);
 }

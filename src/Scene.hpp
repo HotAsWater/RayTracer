@@ -4,6 +4,9 @@
 #include "primitives/FactoryPrimitives.hpp"
 #include "lights/FactoryLights.hpp"
 
+#include "primitives/APrimitives.hpp"
+#include "lights/ALights.hpp"
+
 namespace RayTracer
 {
 	class Scene {
@@ -15,6 +18,11 @@ namespace RayTracer
 		void parsePrimitivesFromCfg(const libconfig::Setting& primitives);
 		void parseLightsFromCfg(const libconfig::Setting& lights);
 	public:
+		class SceneError : public RayTracer::RayTracerError {
+		public:
+			explicit SceneError(const std::string& message);
+		};
+
 		Scene() = default;
 
 		void createSceneFromFile(const std::string &scene_file);

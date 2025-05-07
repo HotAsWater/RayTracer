@@ -10,13 +10,10 @@ namespace RayTracer
 			printf("Opening scene file: %s\n", scene_file.c_str());
 	        cfg.readFile(scene_file);
 	    } catch(const libconfig::FileIOException &fioex) {
-	        std::cerr << "I/O error while reading file." << std::endl;
-	        throw(84);
+	        throw SceneError("I/O error while reading file.\n");
 	    } catch(const libconfig::ParseException &pex) {
-	        std::cerr << "Parse error at " << pex.getFile() 
-	                  << ":" << pex.getLine() << " - " << pex.getError() 
-	                  << std::endl;
-	        throw(84);
+	        throw SceneError("Parse error at " + std::string(pex.getFile()) + ":" +
+	        	std::to_string(pex.getLine()) + " - " + std::string(pex.getError()));
 	    }
 
 	    try {
@@ -24,18 +21,20 @@ namespace RayTracer
 	    	if (root.exists("camera")) {
 		    	_camera = (RayTracer::Camera) {(root["camera"])};
 			} else {
-				// need to specify no camera in scene
-				throw(84);
+				throw SceneError("Missing camera");
 			}
+	    	
 	    	if (root.exists("primitives")) {
 		    	parsePrimitivesFromCfg(root["primitives"]);
 			}
+
 			if (root.exists("lights")) {
 		    	parseLightsFromCfg(root["lights"]);
 			}
-	    } catch(const libconfig::SettingNotFoundException &nfex) {
-	        std::cerr << "No 'window.width' setting in config file." << std::endl;
+	    } catch (const std::exception& e) {
+	    	throw SceneError(e.what());
 	    }
+
 	}
 
 	void Scene::parsePrimitivesFromCfg(const libconfig::Setting& primitives)
@@ -109,18 +108,11 @@ namespace RayTracer
 		}
 	}
 
-	std::vector<std::shared_ptr<RayTracer::IPrimitives>> Scene::getPrimitives(void)
-	{
-		return _primitives;
-	}
+	std::vector<std::shared_ptr<RayTracer::IPrimitives>> Scene::getPrimitives(void) { return _primitives; }
 
-	std::vector<std::shared_ptr<RayTracer::ILights>> Scene::getLights(void)
-	{
-		return _lights;
-	}
+	std::vector<std::shared_ptr<RayTracer::ILights>> Scene::getLights(void) { return _lights; }
 
-	RayTracer::Camera Scene::getCamera(void)
-	{
-		return _camera;
-	}
+	RayTracer::Camera Scene::getCamera(void) { return _camera; }
+
+	Scene::SceneError::SceneError(const std::string &message): RayTracer::RayTracerError("SceneError: " + message) {}
 }

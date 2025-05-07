@@ -23,6 +23,10 @@ namespace RayTracer
 		_constant = Utils::Util::readSettingAsDouble(setting["constant"]);
 		_linear = Utils::Util::readSettingAsDouble(setting["linear"]);
 		_quadratic = Utils::Util::readSettingAsDouble(setting["quadratic"]);
+
+		if (_constant + _linear + _quadratic == 0) {
+			throw ALights::LightsError("All values at 0 will result in division by 0");
+		}
 	}
 
 	Math::Vec3 Point::computeLightContribution(const RayTracer::HitRecord &hitRecord, const std::vector<std::shared_ptr<IPrimitives>>& primitives) const
@@ -32,7 +36,7 @@ namespace RayTracer
 		RayTracer::HitRecord primHit;
 		for (const auto &prim : primitives) {
 			if (prim.get() == hitRecord.getHitObject()) { continue; }
-			if (prim->hit(shadowRay, primHit) && primHit.getT() < 1 && primHit.getT() > 0) {
+			if (prim->hit(shadowRay, primHit) && primHit.getT() < 1 && primHit.getT() > 0.0000001) {
 				return (Math::Vec3) {0,0,0};
 			}
 		}

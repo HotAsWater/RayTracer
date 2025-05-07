@@ -7,6 +7,11 @@ namespace RayTracer
 	class APrimitives : public IPrimitives {
 	private:
 	public:
+		class PrimitivesError : public RayTracer::RayTracerError {
+		public:
+			explicit PrimitivesError(const std::string& message);
+		};
+
 		APrimitives() = default;
 		APrimitives(const Math::Point3D &origin, const RayTracer::Material &material);
 		~APrimitives();

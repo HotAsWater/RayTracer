@@ -5,42 +5,15 @@ namespace RayTracer
 	Color::Color(double r, double g, double b, double a)
 	:_r(r), _g(g), _b(b), _a(a) {}
 
-	double Color::getR(void) const
-	{
-		return _r;
-	}
-	double Color::getG(void) const
-	{
-		return _g;
-	}
-	double Color::getB(void) const
-	{
-		return _b;
-	}
-	double Color::getA(void) const
-	{
-		return _a;
-	}
+	double Color::getR(void) const { return _r; }
+	double Color::getG(void) const { return _g; }
+	double Color::getB(void) const { return _b; }
+	double Color::getA(void) const { return _a; }
 
-	void Color::setR(double value)
-	{
-		_r = value;
-	}
-
-	void Color::setG(double value)
-	{
-		_g = value;
-	}
-
-	void Color::setB(double value)
-	{
-		_b = value;
-	}
-
-	void Color::setA(double value)
-	{
-		_a = value;
-	}
+	void Color::setR(double value) { _r = value; }
+	void Color::setG(double value) { _g = value; }
+	void Color::setB(double value) { _b = value; }
+	void Color::setA(double value) { _a = value; }
 
 	Color Color::operator*(const double &value) const
 	{

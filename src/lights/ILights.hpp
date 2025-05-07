@@ -3,9 +3,9 @@
 #include "../math/Vector3D.hpp"
 #include "../material/Color.hpp"
 #include "../rays/HitRecord.hpp"
-
-#include <libconfig.h++>
 #include "../utils/Utils.hpp"
+#include "../error/Error.hpp"
+#include <libconfig.h++>
 
 namespace RayTracer
 {

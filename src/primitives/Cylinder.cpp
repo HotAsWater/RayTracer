@@ -110,3 +110,7 @@ namespace RayTracer
 	}
 
 }
+
+extern "C" std::shared_ptr<RayTracer::IPrimitives> make_cylinder_prim(const libconfig::Setting& setting) {
+		return std::make_shared<RayTracer::Cylinder> (setting);
+}
