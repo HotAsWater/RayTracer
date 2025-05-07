@@ -2,25 +2,22 @@
 
 namespace RayTracer
 {
+	static std::map<std::string, std::shared_ptr<RayTracer::IPrimitives>(*)(const libconfig::Setting &)> primitives;
+
 	std::shared_ptr<RayTracer::IPrimitives> FactoryPrim::createPrimitive(const std::string &primType, const libconfig::Setting &setting)
 	{
-		if (primType == "sphere") {
-			void *handle = Utils::DynamicPlugins::openLibrary("./plugins/sphere_lib.so");
-			std::shared_ptr<RayTracer::IPrimitives>(*function)(const libconfig::Setting &)= Utils::DynamicPlugins::libraryFunctionLoad<std::shared_ptr<RayTracer::IPrimitives>(*)(const libconfig::Setting &)>("make_sphere_prim", handle);
-			return function(setting);
-		} else if (primType == "plane") {
-			void *handle = Utils::DynamicPlugins::openLibrary("./plugins/plane_lib.so");
-			std::shared_ptr<RayTracer::IPrimitives>(*function)(const libconfig::Setting &)= Utils::DynamicPlugins::libraryFunctionLoad<std::shared_ptr<RayTracer::IPrimitives>(*)(const libconfig::Setting &)>("make_plane_prim", handle);
-			return function(setting);
-		} else if (primType == "cylinder") {
-			void *handle = Utils::DynamicPlugins::openLibrary("./plugins/cylinder_lib.so");
-			std::shared_ptr<RayTracer::IPrimitives>(*function)(const libconfig::Setting &)= Utils::DynamicPlugins::libraryFunctionLoad<std::shared_ptr<RayTracer::IPrimitives>(*)(const libconfig::Setting &)>("make_cylinder_prim", handle);
-			return function(setting);
-		} else if (primType == "disk") {
-			void *handle = Utils::DynamicPlugins::openLibrary("./plugins/disk_lib.so");
-			std::shared_ptr<RayTracer::IPrimitives>(*function)(const libconfig::Setting &)= Utils::DynamicPlugins::libraryFunctionLoad<std::shared_ptr<RayTracer::IPrimitives>(*)(const libconfig::Setting &)>("make_disk_prim", handle);
-			return function(setting);
+		auto factory = primitives[primType];
+		if (factory) {
+			return factory(setting);
 		}
-		return nullptr;
+		throw FactoryPrimError("Unknown Primitive");
 	}
+
+	bool FactoryPrim::registerPrimitive(const std::string& primType, std::shared_ptr<RayTracer::IPrimitives>(*function)(const libconfig::Setting &))
+	{
+		primitives[primType] = function;
+		return true;
+	}
+
+	FactoryPrim::FactoryPrimError::FactoryPrimError(const std::string &message): RayTracer::RayTracerError("FactoryPrimError: " + message) {}
 }

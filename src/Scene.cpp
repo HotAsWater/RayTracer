@@ -4,6 +4,18 @@ namespace RayTracer
 {
 	void Scene::createSceneFromFile(const std::string &scene_file)
 	{
+		void *handle = Utils::DynamicPlugins::openLibrary("./plugins/sphere_lib.so");
+		FactoryPrim::registerPrimitive("sphere", Utils::DynamicPlugins::libraryFunctionLoad<std::shared_ptr<RayTracer::IPrimitives>(*)(const libconfig::Setting &)>("make_sphere_prim", handle));
+		
+		handle = Utils::DynamicPlugins::openLibrary("./plugins/plane_lib.so");
+		FactoryPrim::registerPrimitive("plane", Utils::DynamicPlugins::libraryFunctionLoad<std::shared_ptr<RayTracer::IPrimitives>(*)(const libconfig::Setting &)>("make_plane_prim", handle));
+		
+		handle = Utils::DynamicPlugins::openLibrary("./plugins/cylinder_lib.so");
+		FactoryPrim::registerPrimitive("cylinder", Utils::DynamicPlugins::libraryFunctionLoad<std::shared_ptr<RayTracer::IPrimitives>(*)(const libconfig::Setting &)>("make_cylinder_prim", handle));
+		
+		handle = Utils::DynamicPlugins::openLibrary("./plugins/disk_lib.so");
+		FactoryPrim::registerPrimitive("disk", Utils::DynamicPlugins::libraryFunctionLoad<std::shared_ptr<RayTracer::IPrimitives>(*)(const libconfig::Setting &)>("make_disk_prim", handle));
+
 		libconfig::Config cfg;
 
 		try {

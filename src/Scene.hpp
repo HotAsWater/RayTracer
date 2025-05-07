@@ -27,7 +27,6 @@ namespace RayTracer
 
 		void createSceneFromFile(const std::string &scene_file);
 
-
 		std::vector<std::shared_ptr<RayTracer::IPrimitives>> getPrimitives(void);
 		std::vector<std::shared_ptr<RayTracer::ILights>> getLights(void);
 		RayTracer::Camera getCamera(void);
