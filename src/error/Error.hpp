@@ -2,6 +2,8 @@
 
 #include <exception>
 #include <string>
+#include <memory>
+#include <vector>
 
 namespace RayTracer
 {
