@@ -1,49 +1,120 @@
-# 🏁 CrateRacing
+# Ray Tracer
 
-Welcome to **CrateRacing**, the ridiculous, chaotic, physics-based racing game where you and your friends take control of high-speed wooden crates and blast through obstacle-filled arenas. It's fast. It's silly. It's surprisingly competitive.
-
-![CrateRacing Banner](assets/banner.png) <!-- Replace with your image -->
+A fast, flexible, and minimal ray tracing engine written in \[Your Language Here]. This project demonstrates the core concepts of ray tracing including lighting, shadows, reflections, refractions, and more.
 
 ---
 
-## 🎮 Gameplay Overview
+## Example Render
 
-CrateRacing is all about mastering momentum and madness. No wheels. No engines. Just you, a wooden crate, and a dangerous track full of jumps, traps, and surprises.
-
-- 🪵 **Crate physics racing** like you've never seen
-- 🧱 **Modular track editor** for building your own arenas
-- 💣 **Hazards & power-ups** to spice up every match
-- 🎮 **Local & online multiplayer** support
-- 🕹️ **Controller + Keyboard support**
+![Simple Scene](./screenshots/test.png)
+*A basic scene with cylinders and lights*
 
 ---
 
-## 📦 Built With
+## Features
 
-| Tech | Description |
-|------|-------------|
-| Unity (C#) | Game engine used for development |
-| Photon Fusion / Mirror | (Optional) Networking for multiplayer |
-| Blender | For custom crate & track models |
-| FMOD / Unity Audio | Sound design and mixing |
-| Git / GitHub | Version control and collaboration |
-
----
-
-## 🖥️ Requirements
-
-- Windows 10+, macOS, or Linux
-- [Unity 2021.3+](https://unity.com/releases) (or specify version)
-- .NET 4.x Runtime
-- GPU with DX11 support
+* Basic ray casting (spheres, planes, triangles)
+* Lighting: Ambient, diffuse, and specular components
+* Recursive reflections and refractions
+* Shadows and soft shadows
+* Camera and viewport configuration
+* Material system (color, reflectivity, transparency)
+* Optional: OBJ mesh loading
+* Unit tests for core components
+* Performance optimizations (e.g., bounding volume hierarchy)
 
 ---
 
-## 🚀 Getting Started
-
-### 1. Clone the repo
+## Installation
 
 ```bash
-git clone https://github.com/yourusername/CrateRacing.git
-cd CrateRacing
+git clone https://github.com/yourusername/ray-tracer.git
+cd ray-tracer
 ```
+
+Install dependencies (if any):
+
+```bash
+# Example for Python
+pip install -r requirements.txt
+```
+
+Build and run (example for C++):
+
+```bash
+mkdir build && cd build
+cmake ..
+make
+./raytracer
+```
+
+---
+
+## Configuration
+
+You can configure the scene using a `.json` or `.scene` file (if applicable):
+
+```json
+{
+  "camera": {...},
+  "objects": [...],
+  "lights": [...]
+}
+```
+
+Or edit parameters in `scene.cpp` / `scene.py` directly to customize geometry, lighting, and materials.
+
+---
+
+## Project Structure
+
+```
+ray-tracer/
+├── src/              # Core ray tracing logic
+├── scenes/           # Example scene files
+├── images/           # Output renders
+├── tests/            # Unit tests
+├── README.md
+└── ...
+```
+
+---
+
+## Concepts Implemented
+
+This ray tracer implements key components of the Whitted-style rendering model:
+
+* Rays & Intersections: Traces rays from the camera and finds the closest object hit.
+* Shading: Computes lighting per pixel using Phong or Blinn-Phong models.
+* Reflection/Refraction: Handles multiple bounces recursively.
+* Anti-aliasing: Optional supersampling for smoother images.
+
+---
+
+## Built With
+
+* Language: \[e.g., C++, Python, Rust]
+* Libraries: \[e.g., stb\_image, Eigen, NumPy]
+* Optional: Parallelism with OpenMP / multithreading
+
+---
+
+## Gallery
+
+| Scene          | Preview                         |
+| -------------- | ------------------------------- |
+| Simple spheres | ![img](images/simple_scene.png) |
+| Reflections    | ![img](images/reflections.png)  |
+| Cornell box    | ![img](images/cornell_box.png)  |
+
+---
+
+## Contributing
+
+Pull requests and suggestions are welcome!
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/foo`)
+3. Commit your changes (`git commit -am 'Add new feature'`)
+4. Push to the branch (`git push origin feature/foo`)
+5. Create a new Pull Request
