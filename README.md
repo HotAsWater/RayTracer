@@ -6,7 +6,7 @@ A fast, flexible, and minimal ray tracing engine written in \[Your Language Here
 
 ## Example Render
 
-![Simple Scene](./screenshots/test.png)
+![Simple Scene](./screenshots/cylinder.png)
 *A basic scene with cylinders and lights*
 
 ---
@@ -28,41 +28,79 @@ A fast, flexible, and minimal ray tracing engine written in \[Your Language Here
 ## Installation
 
 ```bash
-git clone https://github.com/yourusername/ray-tracer.git
-cd ray-tracer
-```
-
-Install dependencies (if any):
-
-```bash
-# Example for Python
-pip install -r requirements.txt
+git clone git@github.com:EpitechPromo2028/B-OOP-400-MAR-4-1-raytracer-raphael.maigret.git
+cd B-OOP-400-MAR-4-1-raytracer-raphael.maigret
 ```
 
 Build and run (example for C++):
 
 ```bash
-mkdir build && cd build
-cmake ..
-make
-./raytracer
+make re
+./raytracer scenes/[yourscene]
 ```
+
+scenes exmaple : scenes/demo_sphere.cfg
 
 ---
 
 ## Configuration
 
-You can configure the scene using a `.json` or `.scene` file (if applicable):
+You can configure the scene using a `.cfg` file:
 
-```json
+```cfg
+scene:
 {
-  "camera": {...},
-  "objects": [...],
-  "lights": [...]
-}
-```
+	camera:
+	{
+		origin = { x = 0; y = 50; z = -100; };
+		resolution = { width = 1920; height = 1080; };
+		rotation = { x = 0; y = 0; z = 0; };
+	    fov = 90.0;
+	};
 
-Or edit parameters in `scene.cpp` / `scene.py` directly to customize geometry, lighting, and materials.
+	primitives:
+	{
+		disks = (
+			{ origin = { x = -30; y = 50; z = -40; }; r = 25;
+			normal = { x = 0; y = 0; z = 1; };
+			material = {
+				rgba = { r = 1; g = 0; b = 0; a = 1; };
+				roughness = 1;
+				metallic = 0;
+				specular = 0;
+				ambient = 0;
+				shininess = 0;
+			}; }
+		);
+
+		planes = (
+			{ origin = { x = 0; y = 0; z = 0; };
+			normal = { x = 0; y = 1; z = 0; };
+			material = {
+				rgba = { r = 0; g = 0; b = 1; a = 1; };
+				roughness = 1;
+				metallic = 0;
+				specular = 0;
+				ambient = 0;
+				shininess = 0;
+			}; }
+		);
+	};
+
+	lights:
+	{
+		ambiant = { rgb = { r = 1, g = 0.95; b = 0.9; }; power = 0.3; };
+
+		point = (
+			{ origin = { x = 0; y = 20; z = -100; };
+			rgb = { r = 1, g = 0.95; b = 0.9; };
+			constant = 1;
+	    	linear = 0.0001;
+	    	quadratic = 0.0001;}
+		);
+	};
+};
+```
 
 ---
 
@@ -72,10 +110,10 @@ Or edit parameters in `scene.cpp` / `scene.py` directly to customize geometry, l
 ray-tracer/
 ├── src/              # Core ray tracing logic
 ├── scenes/           # Example scene files
-├── images/           # Output renders
+├── screenshots/      # Output renders
 ├── tests/            # Unit tests
 ├── README.md
-└── ...
+└── Makefile		  # Used to compile code in an a.out
 ```
 
 ---
@@ -93,9 +131,8 @@ This ray tracer implements key components of the Whitted-style rendering model:
 
 ## Built With
 
-* Language: \[e.g., C++, Python, Rust]
-* Libraries: \[e.g., stb\_image, Eigen, NumPy]
-* Optional: Parallelism with OpenMP / multithreading
+* Language: \[e.g., C++]
+* Libraries: \[e.g., std lib, sfml]
 
 ---
 
@@ -103,18 +140,6 @@ This ray tracer implements key components of the Whitted-style rendering model:
 
 | Scene          | Preview                         |
 | -------------- | ------------------------------- |
-| Simple spheres | ![img](images/simple_scene.png) |
-| Reflections    | ![img](images/reflections.png)  |
-| Cornell box    | ![img](images/cornell_box.png)  |
+| Simple spheres | ![img](screenshots/sphere.png)  |
 
 ---
-
-## Contributing
-
-Pull requests and suggestions are welcome!
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/foo`)
-3. Commit your changes (`git commit -am 'Add new feature'`)
-4. Push to the branch (`git push origin feature/foo`)
-5. Create a new Pull Request
