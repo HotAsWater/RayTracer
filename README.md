@@ -55,7 +55,7 @@ scene:
 		origin = { x = 0; y = 50; z = -100; };
 		resolution = { width = 1920; height = 1080; };
 		rotation = { x = 0; y = 0; z = 0; };
-	    fov = 90.0;
+		fov = 90.0;
 	};
 
 	primitives:
@@ -95,8 +95,8 @@ scene:
 			{ origin = { x = 0; y = 20; z = -100; };
 			rgb = { r = 1, g = 0.95; b = 0.9; };
 			constant = 1;
-	    	linear = 0.0001;
-	    	quadratic = 0.0001;}
+			linear = 0.0001;
+			quadratic = 0.0001;}
 		);
 	};
 };
