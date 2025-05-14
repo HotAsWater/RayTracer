@@ -53,6 +53,9 @@ namespace RayTracer
 		
 		handle = Utils::DynamicPlugins::openLibrary("./plugins/disk_lib.so");
 		FactoryPrim::registerPrimitive("disk", Utils::DynamicPlugins::libraryFunctionLoad<std::shared_ptr<RayTracer::IPrimitives>(*)(const libconfig::Setting &)>("make_disk_prim", handle));
+
+		handle = Utils::DynamicPlugins::openLibrary("./plugins/cone_lib.so");
+		FactoryPrim::registerPrimitive("cone", Utils::DynamicPlugins::libraryFunctionLoad<std::shared_ptr<RayTracer::IPrimitives>(*)(const libconfig::Setting &)>("make_cone_prim", handle));
 	}
 	
 	void Scene::loadLightsPlugins(void)
@@ -96,6 +99,16 @@ namespace RayTracer
 
 			for (int i = 0; i < cylindersCount; ++i) {
 		    	_primitives.push_back(FactoryPrim::createPrimitive("cylinder", cylinders[i]));
+			}
+		}
+
+		if (primitives.exists("cones")) {
+			const libconfig::Setting& cones = primitives["cones"];
+
+			int conesCount = cones.getLength();
+
+			for (int i = 0; i < conesCount; ++i) {
+		    	_primitives.push_back(FactoryPrim::createPrimitive("cone", cones[i]));
 			}
 		}
 

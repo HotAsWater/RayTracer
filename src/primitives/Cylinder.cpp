@@ -108,7 +108,6 @@ namespace RayTracer
 	    hitRecord.setHitObject(const_cast<RayTracer::IPrimitives *>(reinterpret_cast<const RayTracer::IPrimitives *>(this)));
 	    return true;
 	}
-
 }
 
 extern "C" std::shared_ptr<RayTracer::IPrimitives> make_cylinder_prim(const libconfig::Setting& setting) {

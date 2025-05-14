@@ -49,6 +49,8 @@ DISK_SRC	=	$(PRIMITIVES)Disk.cpp
 DISK_OBJ	=	$(DISK_SRC:.cpp=.o)
 CYLINDER_SRC	=	$(PRIMITIVES)Cylinder.cpp
 CYLINDER_OBJ	=	$(CYLINDER_SRC:.cpp=.o)
+CONE_SRC	=	$(PRIMITIVES)Cone.cpp
+CONE_OBJ	=	$(CONE_SRC:.cpp=.o)
 APRIM_SRC	=	$(PRIMITIVES)APrimitives.cpp
 APRIM_OBJ	=	$(APRIM_SRC:.cpp=.o)
 
@@ -67,6 +69,7 @@ PLUGIN_CYLINDER	=	./plugins/cylinder_lib.so
 PLUGIN_PLANE	=	./plugins/plane_lib.so
 PLUGIN_SPHERE	=	./plugins/sphere_lib.so
 PLUGIN_DISK		=	./plugins/disk_lib.so
+PLUGIN_CONE		=	./plugins/cone_lib.so
 
 PLUGIN_POINT	=	./plugins/point_lib.so
 PLUGIN_AMBIANT	=	./plugins/ambiant_lib.so
@@ -77,6 +80,7 @@ PLUGINS = \
 	$(PLUGIN_PLANE) \
 	$(PLUGIN_SPHERE) \
 	$(PLUGIN_DISK) \
+	$(PLUGIN_CONE) \
 	$(PLUGIN_POINT) \
 	$(PLUGIN_AMBIANT) \
 	$(PLUGIN_DIRECTIONAL)
@@ -100,14 +104,15 @@ fclean:	clean clean_plugins
 
 re:	fclean all
 
-$(SPHERE_OBJ) $(PLANE_OBJ) $(DISK_OBJ) $(CYLINDER_OBJ) $(APRIM_OBJ): %.o: %.cpp
+$(SPHERE_OBJ) $(PLANE_OBJ) $(DISK_OBJ) $(CYLINDER_OBJ) $(CONE_OBJ) $(APRIM_OBJ): %.o: %.cpp
 	g++ -c $< -o $@ $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
 
 $(POINT_OBJ) $(AMBIANT_OBJ) $(DIRECTIONAL_OBJ) $(ALIGHT_OBJ): %.o: %.cpp
 	g++ -c $< -o $@ $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
 
-primitives_lib: $(SPHERE_OBJ) $(PLANE_OBJ) $(DISK_OBJ) $(CYLINDER_OBJ) $(APRIM_OBJ)
+primitives_lib: $(SPHERE_OBJ) $(PLANE_OBJ) $(DISK_OBJ) $(CYLINDER_OBJ) $(CONE_OBJ) $(APRIM_OBJ)
 	g++ -shared -o $(PLUGIN_CYLINDER) $(SRC) $(DISK_OBJ) $(CYLINDER_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
+	g++ -shared -o $(PLUGIN_CONE) $(SRC) $(DISK_OBJ) $(CONE_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
 	g++ -shared -o $(PLUGIN_DISK) $(SRC) $(DISK_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
 	g++ -shared -o $(PLUGIN_SPHERE) $(SRC) $(SPHERE_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
 	g++ -shared -o $(PLUGIN_PLANE) $(SRC) $(PLANE_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
