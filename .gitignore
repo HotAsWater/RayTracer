@@ -1,3 +1,5 @@
 screenshots/*.ppm
 raytracer
 plugins/*.so
+src/primitives/*.o
+src/lights/*.o
