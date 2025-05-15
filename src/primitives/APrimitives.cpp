@@ -21,5 +21,9 @@ namespace RayTracer
 	
 	void APrimitives::setRotation(const Math::Vec3 &rotation) { _rotation = rotation; }
 
+	Math::Vec3 APrimitives::getDirection(void) const { return _direction; }
+	
+	void APrimitives::setDirection(const Math::Vec3 &direction) { _direction = direction; }
+
 	APrimitives::PrimitivesError::PrimitivesError(const std::string &message): RayTracer::RayTracerError("PrimitivesError: " + message) {}
 }

@@ -15,5 +15,7 @@ namespace RayTracer
 
 		static std::shared_ptr<ILights> createLights(const std::string &lightType, const libconfig::Setting& setting);
 		static bool registerLight(const std::string& lightType, std::shared_ptr<RayTracer::ILights>(*function)(const libconfig::Setting &));
+
+		static std::map<std::string, std::shared_ptr<RayTracer::ILights>(*)(const libconfig::Setting &)> lightsMap;
 	};
 }

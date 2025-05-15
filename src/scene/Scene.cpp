@@ -10,7 +10,7 @@ namespace RayTracer
 		libconfig::Config cfg;
 
 		try {
-			printf("Opening scene file: %s\n", scene_file.c_str());
+			printf("\nOpening scene file: %s\n", scene_file.c_str());
 	        cfg.readFile(scene_file.c_str());
 	    } catch(const libconfig::FileIOException &fioex) {
 	        throw SceneError("I/O error while reading file.\n");
@@ -18,6 +18,8 @@ namespace RayTracer
 	        throw SceneError("Parse error at " + std::string(pex.getFile()) + ":" +
 	        	std::to_string(pex.getLine()) + " - " + std::string(pex.getError()));
 	    }
+
+	    _loadedScenes.emplace(scene_file);
 
 	    try {
 	    	const libconfig::Setting& root = cfg.getRoot()["scene"];
@@ -33,6 +35,10 @@ namespace RayTracer
 
 			if (root.exists("lights")) {
 		    	parseLightsFromCfg(root["lights"]);
+			}
+
+			if (root.exists("imports")) {
+		    	parseImportsFromCfg(root["imports"]);
 			}
 	    } catch (const std::exception& e) {
 	    	throw SceneError(e.what());
@@ -72,82 +78,125 @@ namespace RayTracer
 
 	void Scene::parsePrimitivesFromCfg(const libconfig::Setting& primitives)
 	{
-		if (primitives.exists("spheres")) {
-			const libconfig::Setting& spheres = primitives["spheres"];
+		for (const auto& pair : FactoryPrim::primitivesMap) {
+			if (primitives.exists(pair.first.c_str())) {
+				const libconfig::Setting& prims = primitives[pair.first.c_str()];
 
-			int spheresCount = spheres.getLength();
+				int primsCount = prims.getLength();
 
-			for (int i = 0; i < spheresCount; ++i) {
-		    	_primitives.push_back(FactoryPrim::createPrimitive("sphere", spheres[i]));
-			}
-		}
-
-		if (primitives.exists("planes")) {
-			const libconfig::Setting& planes = primitives["planes"];
-
-			int planesCount = planes.getLength();
-
-			for (int i = 0; i < planesCount; ++i) {
-		    	_primitives.push_back(FactoryPrim::createPrimitive("plane", planes[i]));
-			}
-		}
-
-		if (primitives.exists("cylinders")) {
-			const libconfig::Setting& cylinders = primitives["cylinders"];
-
-			int cylindersCount = cylinders.getLength();
-
-			for (int i = 0; i < cylindersCount; ++i) {
-		    	_primitives.push_back(FactoryPrim::createPrimitive("cylinder", cylinders[i]));
-			}
-		}
-
-		if (primitives.exists("cones")) {
-			const libconfig::Setting& cones = primitives["cones"];
-
-			int conesCount = cones.getLength();
-
-			for (int i = 0; i < conesCount; ++i) {
-		    	_primitives.push_back(FactoryPrim::createPrimitive("cone", cones[i]));
-			}
-		}
-
-		if (primitives.exists("disks")) {
-			const libconfig::Setting& disks = primitives["disks"];
-
-			int disksCount = disks.getLength();
-
-			for (int i = 0; i < disksCount; ++i) {
-		    	_primitives.push_back(FactoryPrim::createPrimitive("disk", disks[i]));
+				for (int i = 0; i < primsCount; ++i) {
+			    	_primitives.push_back(FactoryPrim::createPrimitive(pair.first.c_str(), prims[i]));
+				}
 			}
 		}
 	}
 
 	void Scene::parseLightsFromCfg(const libconfig::Setting& lights)
 	{
-		if (lights.exists("point")) {
-			const libconfig::Setting& point = lights["point"];
+		for (const auto& pair : FactoryLight::lightsMap) {
+			if (lights.exists(pair.first.c_str())) {
+				const libconfig::Setting& ligh = lights[pair.first.c_str()];
 
-			int pointCount = point.getLength();
+				int lightsCount = ligh.getLength();
 
-			for (int i = 0; i < pointCount; ++i) {
-		    	_lights.push_back(FactoryLight::createLights("point", point[i]));
+				for (int i = 0; i < lightsCount; ++i) {
+			    	_lights.push_back(FactoryLight::createLights(pair.first.c_str(), ligh[i]));
+				}
 			}
 		}
+	}
 
-		if (lights.exists("directional")) {
-			const libconfig::Setting& directional = lights["directional"];
+	void Scene::parsePrimitivesFromCfg(const libconfig::Setting& primitives, const Math::Point3D &origin, const  Math::Vec3 &rotation)
+	{
+		for (const auto& pair : FactoryPrim::primitivesMap) {
+			if (primitives.exists(pair.first.c_str())) {
+				const libconfig::Setting& prims = primitives[pair.first.c_str()];
 
-			int directionalCount = directional.getLength();
+				int primsCount = prims.getLength();
 
-			for (int i = 0; i < directionalCount; ++i) {
-		    	_lights.push_back(FactoryLight::createLights("directional", directional[i]));
+				for (int i = 0; i < primsCount; ++i) {
+			    	// _primitives.push_back(FactoryPrim::createPrimitive(pair.first.c_str(), prims[i]));
+			    	std::shared_ptr<RayTracer::IPrimitives> prim = FactoryPrim::createPrimitive(pair.first.c_str(), prims[i]);
+
+			    	Math::Vec3 dirToPrim(prim->getOrigin());
+			    	dirToPrim = Math::MatrciesMethods::rotateVector(dirToPrim, rotation);
+			    	prim->setOrigin(origin + dirToPrim);
+			    	prim->setDirection(Math::MatrciesMethods::rotateVector(prim->getDirection(), rotation));
+			    	// printf("%.2f %.2f %.2f\n", prim->getDirection().getX(), prim->getDirection().getY(), prim->getDirection().getZ());
+			    	_primitives.push_back(prim);
+				}
 			}
 		}
-		if (lights.exists("ambiant")) {
-			const libconfig::Setting& ambiant = lights["ambiant"];
+	}
 
-		    _lights.push_back(FactoryLight::createLights("ambiant", ambiant));
+	// void Scene::parseLightsFromCfg(const libconfig::Setting& lights, const Math::Point3D &origin, const  Math::Vec3 &rotation)
+	// {
+	// 	for (const auto& pair : FactoryLight::lightsMap) {
+	// 		if (lights.exists(pair.first.c_str())) {
+	// 			const libconfig::Setting& ligh = lights[pair.first.c_str()];
+
+	// 			int lightsCount = ligh.getLength();
+
+	// 			for (int i = 0; i < lightsCount; ++i) {
+	// 		    	_lights.push_back(FactoryLight::createLights(pair.first.c_str(), ligh[i]));
+	// 			}
+	// 		}
+	// 	}
+	// }
+
+	void Scene::parseImportsFromCfg(const libconfig::Setting& imports)
+	{
+		std::string path;
+		Math::Point3D origin {};
+		Math::Vec3 rotation {};
+		libconfig::Config import;
+		
+		int importsCount = imports.getLength();
+
+		for (int i = 0; i < importsCount; ++i) {
+			
+			path = std::string(imports[i]["path"]);
+			
+			const auto &o = imports[i]["origin"];
+			const auto &r = imports[i]["rotation"];
+			origin = (Math::Point3D) {Utils::Util::readSettingAsDouble(o["x"]),
+					Utils::Util::readSettingAsDouble(o["y"]),
+					Utils::Util::readSettingAsDouble(o["z"])};
+
+			rotation = (Math::Vec3) {Utils::Util::readSettingAsDouble(r["x"]),
+					Utils::Util::readSettingAsDouble(r["y"]),
+					Utils::Util::readSettingAsDouble(r["z"])};
+			if (!_loadedScenes.emplace(path).second) {
+				printf("%s As already been loaded, skipping scene\n", path.c_str());
+				continue;
+			}
+
+			try {
+				printf("Opening scene file: %s\n", path.c_str());
+		        import.readFile(path.c_str());
+		    } catch(const libconfig::FileIOException &fioex) {
+		        printf("I/O error while reading file.\n");
+		    } catch(const libconfig::ParseException &pex) {
+		        printf("%s\n", ("Parse error at " + std::string(pex.getFile()) + ":" +
+		        	std::to_string(pex.getLine()) + " - " + std::string(pex.getError())).c_str());
+		    }
+
+		    try {
+		    	const libconfig::Setting& root = import.getRoot()["scene"];
+		    	if (root.exists("primitives")) {
+			    	parsePrimitivesFromCfg(root["primitives"], origin, rotation);
+				}
+
+				if (root.exists("lights")) {
+			    	parseLightsFromCfg(root["lights"]);
+				}
+
+				if (root.exists("imports")) {
+			    	parseImportsFromCfg(root["imports"]);
+				}
+			} catch (const std::exception& e) {
+	    		printf("SceneError: %s, in %s, skipping scene\n", e.what(), path.c_str());
+	    	}
 		}
 	}
 

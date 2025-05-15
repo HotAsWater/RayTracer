@@ -8,6 +8,7 @@ namespace RayTracer
 		if (radius <= 0.0f) {
     		throw std::invalid_argument("Disk radius must be positive");
 		}
+		_direction.normalize();
 	}
 
 	Disk::Disk(const libconfig::Setting& setting)
@@ -44,14 +45,15 @@ namespace RayTracer
 					Utils::Util::readSettingAsDouble(material["ambient"]),
 					Utils::Util::readSettingAsDouble(material["shininess"])};
 
-		_direction = Math::MatrciesMethods::rotateVector(_direction, _rotation);
+		_direction = Math::MatrciesMethods::rotateVector(_direction, _rotation).normalize();
 	}
 
 	bool Disk::hit(const Ray &ray, RayTracer::HitRecord &hitRecord) const {
-	    float denom = _direction.dot(ray.getDirection());
-		if (fabs(denom) > 1e-6f) {
+	    double denom = _direction.dot(ray.getDirection());
+	    double epsilon = 1e-8 * _direction.getLength() * ray.getDirection().getLength();
+		if (fabs(denom) > epsilon) {
 		    Math::Vec3 p0l0 = _origin - ray.getOrigin();
-		    float t = _direction.dot(p0l0) / denom;
+		    double t = _direction.dot(p0l0) / denom;
 		    if (t >= 0) {
 		    	Math::Point3D hitPoint = ray.pointForT(t);
 		    	double lenghtHtoO = (hitPoint - _origin).getLength();
@@ -59,7 +61,7 @@ namespace RayTracer
 		    		hitRecord.setT(t);
 				    hitRecord.setHitPoint(hitPoint);
 				    hitRecord.setMaterial(_material);
-				    hitRecord.setFaceNormal(ray, _direction.normalize());
+				    hitRecord.setFaceNormal(ray, _direction);
 				    hitRecord.setHitObject(const_cast <RayTracer::IPrimitives *> (reinterpret_cast<const RayTracer::IPrimitives *> (this)));
 			    	return true;
 		    	}

@@ -23,7 +23,10 @@ namespace RayTracer
 		void setOrigin(const Math::Point3D &origin);
 
 		Math::Vec3 getRotation(void) const;
-		void setRotation(const Math::Vec3 &origin);
+		void setRotation(const Math::Vec3 &rotation);
+
+		Math::Vec3 getDirection(void) const;
+		void setDirection(const Math::Vec3 &direction);
 	protected:
 		Math::Point3D _origin;
 		Math::Vec3 _rotation;

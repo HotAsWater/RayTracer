@@ -9,16 +9,23 @@
 
 #include "../utils/DynamicPlugins.hpp"
 
+#include <unordered_set>
+
 namespace RayTracer
 {
 	class Scene {
 	private:
 		RayTracer::Camera _camera;
+		std::unordered_set<std::string> _loadedScenes;
 		std::vector<std::shared_ptr<RayTracer::IPrimitives>> _primitives;
 		std::vector<std::shared_ptr<RayTracer::ILights>> _lights;
 
 		void parsePrimitivesFromCfg(const libconfig::Setting& primitives);
 		void parseLightsFromCfg(const libconfig::Setting& lights);
+		void parseImportsFromCfg(const libconfig::Setting& imports);
+
+		void parsePrimitivesFromCfg(const libconfig::Setting& primitives, const Math::Point3D &origin, const  Math::Vec3 &rotation);
+		// void parseLightsFromCfg(const libconfig::Setting& lights, const Math::Point3D &origin, const  Math::Vec3 &rotation);
 
 		void loadPrimitivesPlugins(void);
 		void loadLightsPlugins(void);

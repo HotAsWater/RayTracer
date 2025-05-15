@@ -2,11 +2,11 @@
 
 namespace RayTracer
 {
-	static std::map<std::string, std::shared_ptr<RayTracer::IPrimitives>(*)(const libconfig::Setting &)> primitives;
+	std::map<std::string, std::shared_ptr<RayTracer::IPrimitives>(*)(const libconfig::Setting&)> RayTracer::FactoryPrim::primitivesMap;
 
 	std::shared_ptr<RayTracer::IPrimitives> FactoryPrim::createPrimitive(const std::string &primType, const libconfig::Setting &setting)
 	{
-		auto factory = primitives[primType];
+		auto factory = primitivesMap[primType];
 		if (factory) {
 			return factory(setting);
 		}
@@ -15,7 +15,7 @@ namespace RayTracer
 
 	bool FactoryPrim::registerPrimitive(const std::string& primType, std::shared_ptr<RayTracer::IPrimitives>(*function)(const libconfig::Setting &))
 	{
-		primitives[primType] = function;
+		primitivesMap[primType] = function;
 		return true;
 	}
 

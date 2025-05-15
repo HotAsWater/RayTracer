@@ -36,7 +36,7 @@ namespace RayTracer
 		RayTracer::HitRecord primHit;
 		for (const auto &prim : primitives) {
 			if (prim.get() == hitRecord.getHitObject()) { continue; }
-			if (prim->hit(shadowRay, primHit) && primHit.getT() < 1 && primHit.getT() > 0.0000001) {
+			if (prim->hit(shadowRay, primHit) && primHit.getT() < 1 && primHit.getT() > 1e-8) {
 				return (Math::Vec3) {0,0,0};
 			}
 		}

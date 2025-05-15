@@ -8,7 +8,6 @@ namespace RayTracer
 	class Cylinder : public APrimitives {
 	private:
 		double _radius;
-		Math::Vec3 _direction;
 		double _maxT;
 		RayTracer::Disk _originDisk;
 		RayTracer::Disk _endDisk;

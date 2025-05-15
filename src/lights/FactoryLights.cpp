@@ -2,11 +2,11 @@
 
 namespace RayTracer
 {
-	static std::map<std::string, std::shared_ptr<RayTracer::ILights>(*)(const libconfig::Setting &)> lights;
+	std::map<std::string, std::shared_ptr<RayTracer::ILights>(*)(const libconfig::Setting &)> RayTracer::FactoryLight::lightsMap;
 
 	std::shared_ptr<ILights> FactoryLight::createLights(const std::string &lightType, const libconfig::Setting& setting)
 	{
-		auto factory = lights[lightType];
+		auto factory = lightsMap[lightType];
 		if (factory) {
 			return factory(setting);
 		}
@@ -15,7 +15,7 @@ namespace RayTracer
 
 	bool FactoryLight::registerLight(const std::string& lightType, std::shared_ptr<RayTracer::ILights>(*function)(const libconfig::Setting &))
 	{
-		lights[lightType] = function;
+		lightsMap[lightType] = function;
 		return true;
 	}
 

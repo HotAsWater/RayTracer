@@ -3,7 +3,9 @@
 namespace RayTracer
 {
 	Plane::Plane(const Math::Point3D &origin, const Math::Vec3 &rotation, const RayTracer::Material &material, const Math::Vec3 &direction)
-	: APrimitives(origin, rotation, direction.normalize(), material) {}
+	: APrimitives(origin, rotation, direction, material) {
+		_direction.normalize();
+	}
 
 	Plane::Plane(const libconfig::Setting& setting)
 	{
@@ -37,20 +39,21 @@ namespace RayTracer
 					Utils::Util::readSettingAsDouble(material["ambient"]),
 					Utils::Util::readSettingAsDouble(material["shininess"])};
 
-		_direction = Math::MatrciesMethods::rotateVector(_direction, _rotation);
+		_direction = Math::MatrciesMethods::rotateVector(_direction, _rotation).normalize();
 	}
 
 	bool Plane::hit(const Ray &ray, RayTracer::HitRecord &hitRecord) const
 	{
-		float denom = _direction.dot(ray.getDirection());
-		if (fabs(denom) > 1e-6f) {
+		double denom = _direction.dot(ray.getDirection());
+		double epsilon = 1e-8 * _direction.getLength() * ray.getDirection().getLength();
+		if (fabs(denom) > epsilon) {
 		    Math::Vec3 p0l0 = _origin - ray.getOrigin();
-		    float t = _direction.dot(p0l0) / denom;
+		    double t = _direction.dot(p0l0) / denom;
 		    if (t >= 0) {
 		    	hitRecord.setT(t);
 			    hitRecord.setHitPoint(ray.pointForT(t));
 			    hitRecord.setMaterial(_material);
-			    hitRecord.setFaceNormal(ray, _direction.normalize());
+			    hitRecord.setFaceNormal(ray, _direction);
 			    hitRecord.setHitObject(const_cast <RayTracer::IPrimitives *> (reinterpret_cast<const RayTracer::IPrimitives *> (this)));
 		    	return true;
 		    }
