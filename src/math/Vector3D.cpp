@@ -13,6 +13,13 @@ namespace Math
 		_z = vector._z;
 	}
 
+	Vec3::Vec3(const double &value)
+	{
+		_x = value;
+		_y = value;
+		_z = value;
+	}
+
 	double Vec3::getX() const { return _x; }
     double Vec3::getY() const { return _y; }
     double Vec3::getZ() const { return _z; }

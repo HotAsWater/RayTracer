@@ -12,15 +12,15 @@ namespace RayTracer
 	class Camera {
 	private:
 		Math::Point3D _origin;
-		// Math::Vec3 _rotation;
+		Math::Vec3 _rotation;
 		Math::Rectangle3D _screen;
-		void createCameraScreen(void);
 
 		double _width;
 		double _height;
 
 		double _fov;
 
+		void createCameraScreen(void);
 	public:
 		Camera() = default;
 		Camera(const Math::Point3D &origin, double width, double height, double fov);

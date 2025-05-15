@@ -1,13 +1,13 @@
 #pragma once
 
-#include "vision/Camera.hpp"
-#include "primitives/FactoryPrimitives.hpp"
-#include "lights/FactoryLights.hpp"
+#include "../vision/Camera.hpp"
+#include "../primitives/FactoryPrimitives.hpp"
+#include "../lights/FactoryLights.hpp"
 
-#include "primitives/APrimitives.hpp"
-#include "lights/ALights.hpp"
+#include "../primitives/APrimitives.hpp"
+#include "../lights/ALights.hpp"
 
-#include "utils/DynamicPlugins.hpp"
+#include "../utils/DynamicPlugins.hpp"
 
 namespace RayTracer
 {

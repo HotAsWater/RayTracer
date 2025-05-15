@@ -16,6 +16,7 @@ namespace Math
 
 		Vec3(double x = 0.0, double y = 0.0, double z = 0.0);
 		Vec3(const Vec3 &vector);
+		Vec3(const double &value);
 
 		double getX() const;
 	    double getY() const;

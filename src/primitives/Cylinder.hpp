@@ -14,7 +14,7 @@ namespace RayTracer
 		RayTracer::Disk _endDisk;
 		bool _isInfinite;
 	public:
-		Cylinder(const Math::Point3D &origin, const RayTracer::Material &material, double radius, Math::Vec3 direction, double maxT, bool isInfinite);
+		Cylinder(const Math::Point3D &origin, const Math::Vec3 &rotation, const RayTracer::Material &material, double radius, Math::Vec3 direction, double maxT, bool isInfinite);
 		Cylinder(const libconfig::Setting& setting);
 
 		bool hit(const Ray &ray, RayTracer::HitRecord &hitRecord) const override;

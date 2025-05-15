@@ -2,8 +2,10 @@
 
 namespace RayTracer
 {
-	Plane::Plane(const Math::Point3D &origin, const RayTracer::Material &material, const Math::Vec3 &normal)
-	: APrimitives(origin, material), _normal(normal.normalize()) {}
+	Plane::Plane(const Math::Point3D &origin, const Math::Vec3 &rotation, const RayTracer::Material &material, const Math::Vec3 &normal)
+	: APrimitives(origin, rotation, material), _normal(normal.normalize()) {
+		_normal = Math::MatrciesMethods::rotateVector(_normal, _rotation);
+	}
 
 	Plane::Plane(const libconfig::Setting& setting)
 	{
@@ -32,6 +34,7 @@ namespace RayTracer
 					Utils::Util::readSettingAsDouble(material["ambient"]),
 					Utils::Util::readSettingAsDouble(material["shininess"])};
 
+		_normal = Math::MatrciesMethods::rotateVector(_normal, _rotation);
 	}
 
 	bool Plane::hit(const Ray &ray, RayTracer::HitRecord &hitRecord) const

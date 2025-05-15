@@ -2,16 +2,18 @@
 
 namespace RayTracer
 {
-	Cylinder::Cylinder(const Math::Point3D &origin, const RayTracer::Material &material, double radius, Math::Vec3 direction, double maxT, bool isInfinite)
-	: APrimitives(origin, material), _radius(radius), _direction(direction), _maxT(maxT), _isInfinite(isInfinite)
+	Cylinder::Cylinder(const Math::Point3D &origin, const Math::Vec3 &rotation, const RayTracer::Material &material, double radius, Math::Vec3 direction, double maxT, bool isInfinite)
+	: APrimitives(origin, rotation, material), _radius(radius), _direction(direction), _maxT(maxT), _isInfinite(isInfinite)
 	{
 		if (radius <= 0.0f) {
     		throw std::invalid_argument("Cylinder radius must be positive");
 		}
 
-		_originDisk = (RayTracer::Disk) {_origin, _material, _radius, -_direction.normalize()};
+		_direction = Math::MatrciesMethods::rotateVector(_direction, _rotation);
+
+		_originDisk = (RayTracer::Disk) {_origin, (Math::Vec3) {}, _material, _radius, -_direction.normalize()};
 		
-		_endDisk = (RayTracer::Disk) {_origin + (_direction * _maxT), _material, _radius, _direction.normalize()};
+		_endDisk = (RayTracer::Disk) {_origin + (_direction * _maxT), (Math::Vec3) {}, _material, _radius, _direction.normalize()};
 	}
 
 	Cylinder::Cylinder(const libconfig::Setting& setting)
@@ -50,9 +52,11 @@ namespace RayTracer
 					Utils::Util::readSettingAsDouble(material["ambient"]),
 					Utils::Util::readSettingAsDouble(material["shininess"])};
 
-		_originDisk = (RayTracer::Disk) {_origin, _material, _radius, -_direction.normalize()};
+		_direction = Math::MatrciesMethods::rotateVector(_direction, _rotation);
+
+		_originDisk = (RayTracer::Disk) {_origin, (Math::Vec3) {}, _material, _radius, -_direction.normalize()};
 		
-		_endDisk = (RayTracer::Disk) {_origin + (_direction * _maxT), _material, _radius, _direction.normalize()};
+		_endDisk = (RayTracer::Disk) {_origin + (_direction * _maxT), (Math::Vec3) {}, _material, _radius, _direction.normalize()};
 	}
 
 	bool Cylinder::hit(const Ray &ray, RayTracer::HitRecord &hitRecord) const {

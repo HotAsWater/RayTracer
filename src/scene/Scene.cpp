@@ -11,7 +11,7 @@ namespace RayTracer
 
 		try {
 			printf("Opening scene file: %s\n", scene_file.c_str());
-	        cfg.readFile(scene_file);
+	        cfg.readFile(scene_file.c_str());
 	    } catch(const libconfig::FileIOException &fioex) {
 	        throw SceneError("I/O error while reading file.\n");
 	    } catch(const libconfig::ParseException &pex) {

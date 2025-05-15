@@ -2,12 +2,14 @@
 
 namespace RayTracer
 {
-	Sphere::Sphere(const Math::Point3D &origin, const RayTracer::Material &material, double radius)
-	: APrimitives(origin, material), _radius(radius)
+	Sphere::Sphere(const Math::Point3D &origin, Math::Vec3 _direction, const Math::Vec3 &rotation, const RayTracer::Material &material, double radius)
+	: APrimitives(origin, rotation, material), _radius(radius)
 	{
 		if (radius <= 0.0f) {
     		throw APrimitives::PrimitivesError("Sphere radius must be positive");
 		}
+
+		_direction = Math::MatrciesMethods::rotateVector(_direction, _rotation);
 	}
 
 	Sphere::Sphere(const libconfig::Setting& setting)
@@ -37,6 +39,8 @@ namespace RayTracer
 					Utils::Util::readSettingAsDouble(material["specular"]),
 					Utils::Util::readSettingAsDouble(material["ambient"]),
 					Utils::Util::readSettingAsDouble(material["shininess"])};
+
+		_direction = Math::MatrciesMethods::rotateVector(_direction, _rotation);
 	}
 
 	bool Sphere::hit(const Ray &ray, RayTracer::HitRecord &hitRecord) const {

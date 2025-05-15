@@ -13,7 +13,7 @@ namespace RayTracer
 		};
 
 		APrimitives() = default;
-		APrimitives(const Math::Point3D &origin, const RayTracer::Material &material);
+		APrimitives(const Math::Point3D &origin, const Math::Vec3 &rotation, const RayTracer::Material &material);
 		~APrimitives();
 
 		RayTracer::Material getMaterial(void) const;
@@ -21,8 +21,12 @@ namespace RayTracer
 
 		Math::Point3D getOrigin(void) const;
 		void setOrigin(const Math::Point3D &origin);
+
+		Math::Vec3 getRotation(void) const;
+		void setRotation(const Math::Vec3 &origin);
 	protected:
 		Math::Point3D _origin;
+		Math::Vec3 _rotation;
 		RayTracer::Material _material;
 	};
 }

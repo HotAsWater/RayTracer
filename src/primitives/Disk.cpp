@@ -2,12 +2,13 @@
 
 namespace RayTracer
 {
-	Disk::Disk(const Math::Point3D &origin, const RayTracer::Material &material, double radius, Math::Vec3 normal)
-	: APrimitives(origin, material), _radius(radius), _normal(normal)
+	Disk::Disk(const Math::Point3D &origin, const Math::Vec3 &rotation, const RayTracer::Material &material, double radius, Math::Vec3 normal)
+	: APrimitives(origin, rotation, material), _radius(radius), _normal(normal)
 	{
 		if (radius <= 0.0f) {
     		throw std::invalid_argument("Disk radius must be positive");
 		}
+		_normal = Math::MatrciesMethods::rotateVector(_normal, _rotation);
 	}
 
 	Disk::Disk(const libconfig::Setting& setting)
@@ -38,6 +39,8 @@ namespace RayTracer
 					Utils::Util::readSettingAsDouble(material["specular"]),
 					Utils::Util::readSettingAsDouble(material["ambient"]),
 					Utils::Util::readSettingAsDouble(material["shininess"])};
+
+		_normal = Math::MatrciesMethods::rotateVector(_normal, _rotation);
 	}
 
 	bool Disk::hit(const Ray &ray, RayTracer::HitRecord &hitRecord) const {

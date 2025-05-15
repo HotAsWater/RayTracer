@@ -15,6 +15,8 @@ BREWFLAGS	=	-I/opt/homebrew/include -L/opt/homebrew/lib
 
 LIBCONFIG	=	-lconfig++
 
+PICFLAGS    = -fPIC
+
 PRIMITIVES	=	./src/primitives/
 VISION		=	./src/vision/
 MATH		=	./src/math/
@@ -23,12 +25,14 @@ RAYTRACER	=	./src/rays/
 LIGHTS		=	./src/lights/
 UTILS		=	./src/utils/
 ERROR		=	./src/error/
+SCENE		=	./src/scene/
 
 SRC 		= 	$(PRIMITIVES)FactoryPrimitives.cpp \
 				$(VISION)Camera.cpp \
 				$(MATH)Point3D.cpp \
 				$(MATH)Rectangle3D.cpp \
 				$(MATH)Vector3D.cpp \
+				$(MATH)Matrices.cpp \
 				$(MATERIAL)Material.cpp \
 				$(MATERIAL)Color.cpp \
 				$(RAYTRACER)Ray.cpp \
@@ -37,8 +41,8 @@ SRC 		= 	$(PRIMITIVES)FactoryPrimitives.cpp \
 				$(ERROR)Error.cpp \
 				$(UTILS)Utils.cpp \
 				$(UTILS)DynamicPlugins.cpp \
+				$(SCENE)Scene.cpp \
 				./src/main.cpp \
-				./src/Scene.cpp \
 				./src/Simulation.cpp
 
 SPHERE_SRC	=	$(PRIMITIVES)Sphere.cpp
@@ -99,25 +103,27 @@ clean:
 
 clean_plugins:
 	rm -f $(PLUGINS)
+	rm -f $(SPHERE_OBJ) $(PLANE_OBJ) $(DISK_OBJ) $(CYLINDER_OBJ) $(CONE_OBJ) $(APRIM_OBJ)
+	rm -f $(POINT_OBJ) $(AMBIANT_OBJ) $(DIRECTIONAL_OBJ) $(ALIGHT_OBJ)
 
 fclean:	clean clean_plugins
 
 re:	fclean all
 
 $(SPHERE_OBJ) $(PLANE_OBJ) $(DISK_OBJ) $(CYLINDER_OBJ) $(CONE_OBJ) $(APRIM_OBJ): %.o: %.cpp
-	g++ -c $< -o $@ $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
+	g++ -c $< -o $@ $(PICFLAGS) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
 
 $(POINT_OBJ) $(AMBIANT_OBJ) $(DIRECTIONAL_OBJ) $(ALIGHT_OBJ): %.o: %.cpp
-	g++ -c $< -o $@ $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
+	g++ -c $< -o $@ $(PICFLAGS) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
 
 primitives_lib: $(SPHERE_OBJ) $(PLANE_OBJ) $(DISK_OBJ) $(CYLINDER_OBJ) $(CONE_OBJ) $(APRIM_OBJ)
-	g++ -shared -o $(PLUGIN_CYLINDER) $(SRC) $(DISK_OBJ) $(CYLINDER_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
-	g++ -shared -o $(PLUGIN_CONE) $(SRC) $(DISK_OBJ) $(CONE_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
-	g++ -shared -o $(PLUGIN_DISK) $(SRC) $(DISK_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
-	g++ -shared -o $(PLUGIN_SPHERE) $(SRC) $(SPHERE_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
-	g++ -shared -o $(PLUGIN_PLANE) $(SRC) $(PLANE_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
+	g++ -shared -o $(PLUGIN_CYLINDER) $(SRC) $(DISK_OBJ) $(CYLINDER_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(PICFLAGS)
+	g++ -shared -o $(PLUGIN_CONE) $(SRC) $(DISK_OBJ) $(CONE_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(PICFLAGS)
+	g++ -shared -o $(PLUGIN_DISK) $(SRC) $(DISK_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(PICFLAGS)
+	g++ -shared -o $(PLUGIN_SPHERE) $(SRC) $(SPHERE_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(PICFLAGS)
+	g++ -shared -o $(PLUGIN_PLANE) $(SRC) $(PLANE_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(PICFLAGS)
 
 lights_lib: $(POINT_OBJ) $(AMBIANT_OBJ) $(DIRECTIONAL_OBJ) $(ALIGHT_OBJ)
-	g++ -shared -o $(PLUGIN_POINT) $(SRC) $(POINT_OBJ) $(ALIGHT_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
-	g++ -shared -o $(PLUGIN_AMBIANT) $(SRC) $(AMBIANT_OBJ) $(ALIGHT_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
-	g++ -shared -o $(PLUGIN_DIRECTIONAL) $(SRC) $(DIRECTIONAL_OBJ) $(ALIGHT_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
+	g++ -shared -o $(PLUGIN_POINT) $(SRC) $(POINT_OBJ) $(ALIGHT_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(PICFLAGS)
+	g++ -shared -o $(PLUGIN_AMBIANT) $(SRC) $(AMBIANT_OBJ) $(ALIGHT_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(PICFLAGS)
+	g++ -shared -o $(PLUGIN_DIRECTIONAL) $(SRC) $(DIRECTIONAL_OBJ) $(ALIGHT_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(PICFLAGS)

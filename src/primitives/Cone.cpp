@@ -2,32 +2,33 @@
 
 namespace RayTracer
 {
-	Cone::Cone(const Math::Point3D &origin, const RayTracer::Material &material, double radius, Math::Vec3 direction, double maxT, bool isInfinite)
-	: APrimitives(origin, material), _radius(radius), _direction(direction), _maxT(maxT), _isInfinite(isInfinite)
+	Cone::Cone(const Math::Point3D &origin, const Math::Vec3 &rotation, const RayTracer::Material &material, double radius, Math::Vec3 direction, double maxT, bool isInfinite)
+	: APrimitives(origin, rotation, material), _radius(radius), _direction(direction), _maxT(maxT), _isInfinite(isInfinite)
 	{
 		if (radius <= 0.0f) {
     		throw std::invalid_argument("Cone radius must be positive");
 		}
 
-		_originDisk = (RayTracer::Disk) {_origin + (_direction * _maxT), _material, _radius, _direction.normalize()};
+		_direction = Math::MatrciesMethods::rotateVector(_direction, _rotation);
+		
+		_originDisk = (RayTracer::Disk) {_origin + (_direction * _maxT), (Math::Vec3) {}, _material, _radius, _direction.normalize()};
 	}
 
 	Cone::Cone(const libconfig::Setting& setting)
 	{
 		const auto &origin = setting["origin"];
+		const auto &rotation = setting["rotation"];
 		const auto &direction = setting["direction"];
 		const auto &material = setting["material"];
 		const auto &rgba = material["rgba"];
-
-        if (!setting.exists("inf")) {
-        	_isInfinite = false;
-        } else {
-        	_isInfinite = true;
-        }
         
         _maxT = Utils::Util::readSettingAsDouble(setting["t"]);
 
         _radius = Utils::Util::readSettingAsDouble(setting["r"]);
+
+        _rotation = (Math::Vec3) {Utils::Util::readSettingAsDouble(rotation["x"]),
+					Utils::Util::readSettingAsDouble(rotation["y"]),
+					Utils::Util::readSettingAsDouble(rotation["z"])};
 
         _origin = (Math::Point3D) {Utils::Util::readSettingAsDouble(origin["x"]),
 					Utils::Util::readSettingAsDouble(origin["y"]),
@@ -49,7 +50,14 @@ namespace RayTracer
 					Utils::Util::readSettingAsDouble(material["ambient"]),
 					Utils::Util::readSettingAsDouble(material["shininess"])};
 
-		_originDisk = (RayTracer::Disk) {_origin + (_direction * _maxT), _material, _radius, _direction.normalize()};
+		_direction = Math::MatrciesMethods::rotateVector(_direction, _rotation);
+
+		if (!setting.exists("inf")) {
+        	_isInfinite = false;
+        	_originDisk = (RayTracer::Disk) {_origin + (_direction * _maxT), (Math::Vec3) {}, _material, _radius, _direction.normalize()};
+        } else {
+        	_isInfinite = true;
+        }
 	}
 
 	bool Cone::hit(const Ray &ray, RayTracer::HitRecord &hitRecord) const {
