@@ -3,13 +3,11 @@
 namespace RayTracer
 {
 	Cone::Cone(const Math::Point3D &origin, const Math::Vec3 &rotation, const RayTracer::Material &material, double radius, Math::Vec3 direction, double maxT, bool isInfinite)
-	: APrimitives(origin, rotation, material), _radius(radius), _direction(direction), _maxT(maxT), _isInfinite(isInfinite)
+	: APrimitives(origin, rotation, direction, material), _radius(radius), _maxT(maxT), _isInfinite(isInfinite)
 	{
 		if (radius <= 0.0f) {
     		throw std::invalid_argument("Cone radius must be positive");
 		}
-
-		_direction = Math::MatrciesMethods::rotateVector(_direction, _rotation);
 		
 		_originDisk = (RayTracer::Disk) {_origin + (_direction * _maxT), (Math::Vec3) {}, _material, _radius, _direction.normalize()};
 	}

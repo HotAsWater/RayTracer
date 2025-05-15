@@ -2,8 +2,10 @@
 
 namespace RayTracer
 {
-	APrimitives::APrimitives(const Math::Point3D &origin, const Math::Vec3 &rotation, const RayTracer::Material &material)
-	:_origin(origin), _rotation(rotation), _material(material) {}
+	APrimitives::APrimitives(const Math::Point3D &origin, const Math::Vec3 &rotation, const Math::Vec3 &direction, const RayTracer::Material &material)
+	:_origin(origin), _rotation(rotation), _direction(direction), _material(material) {
+		_direction = Math::MatrciesMethods::rotateVector(_direction, _rotation);
+	}
 
 	APrimitives::~APrimitives() {}
 

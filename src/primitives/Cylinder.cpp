@@ -3,13 +3,11 @@
 namespace RayTracer
 {
 	Cylinder::Cylinder(const Math::Point3D &origin, const Math::Vec3 &rotation, const RayTracer::Material &material, double radius, Math::Vec3 direction, double maxT, bool isInfinite)
-	: APrimitives(origin, rotation, material), _radius(radius), _direction(direction), _maxT(maxT), _isInfinite(isInfinite)
+	: APrimitives(origin, rotation, direction, material), _radius(radius), _maxT(maxT), _isInfinite(isInfinite)
 	{
 		if (radius <= 0.0f) {
     		throw std::invalid_argument("Cylinder radius must be positive");
 		}
-
-		_direction = Math::MatrciesMethods::rotateVector(_direction, _rotation);
 
 		_originDisk = (RayTracer::Disk) {_origin, (Math::Vec3) {}, _material, _radius, -_direction.normalize()};
 		
@@ -20,6 +18,7 @@ namespace RayTracer
 	{
 		const auto &origin = setting["origin"];
 		const auto &direction = setting["direction"];
+		const auto &rotation = setting["rotation"];
 		const auto &material = setting["material"];
 		const auto &rgba = material["rgba"];
 
@@ -39,6 +38,10 @@ namespace RayTracer
 		_direction = (Math::Vec3) {Utils::Util::readSettingAsDouble(direction["x"]),
 					Utils::Util::readSettingAsDouble(direction["y"]),
 					Utils::Util::readSettingAsDouble(direction["z"])};
+
+		_rotation = (Math::Vec3) {Utils::Util::readSettingAsDouble(rotation["x"]),
+					Utils::Util::readSettingAsDouble(rotation["y"]),
+					Utils::Util::readSettingAsDouble(rotation["z"])};
 
         RayTracer::Color color = (RayTracer::Color) {Utils::Util::readSettingAsDouble(rgba["r"]),
 								Utils::Util::readSettingAsDouble(rgba["g"]),

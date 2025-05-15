@@ -8,7 +8,6 @@ namespace RayTracer
 	class Cone : public APrimitives {
 	private:
 		double _radius;
-		Math::Vec3 _direction;
 		double _maxT;
 		RayTracer::Disk _originDisk;
 		bool _isInfinite;
