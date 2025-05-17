@@ -5,9 +5,9 @@
 
 int main(int argc, char **argv)
 {
-	if (argc == 3) {
+	if (argc == 2 || argc == 3) {
 		bool live = false;
-		if (std::string(argv[2]) == "--live") { live = true; }
+		if (argc == 3 && std::string(argv[2]) == "--live") { live = true; }
 		RayTracer::Simulation sim((std::string) {argv[1]}, live);
 		try {
 			sim.startSimulation();
