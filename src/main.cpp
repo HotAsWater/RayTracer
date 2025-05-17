@@ -5,8 +5,10 @@
 
 int main(int argc, char **argv)
 {
-	if (argc == 2) {
-		RayTracer::Simulation sim((std::string) {argv[1]});
+	if (argc == 3) {
+		bool live = false;
+		if (std::string(argv[2]) == "--live") { live = true; }
+		RayTracer::Simulation sim((std::string) {argv[1]}, live);
 		try {
 			sim.startSimulation();
 		} catch (const RayTracer::RayTracerError& e) {

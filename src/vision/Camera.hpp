@@ -26,7 +26,7 @@ namespace RayTracer
 		Camera(const Math::Point3D &origin, double width, double height, double fov);
 		Camera(const libconfig::Setting& camera);
 
-		RayTracer::Ray ray(double u, double v);
+		RayTracer::Ray ray(double u, double v) const;
 
 		double getWidth(void) const;
 		double getHeight(void) const;

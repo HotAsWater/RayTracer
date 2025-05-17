@@ -7,11 +7,13 @@
 
 NAME		=	raytracer
 
-CPPFLAGS 	= 	-std=c++20 -Wall -Wextra
+CPPFLAGS 	= 	-std=c++20 -Wall -Wno-return-type-c-linkage -Wno-unused-command-line-argument -Wextra
 
 SFMLFLAGS	=	-lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
 
 BREWFLAGS	=	-I/opt/homebrew/include -L/opt/homebrew/lib
+
+BREWSFML	=	-I/opt/homebrew/opt/sfml@2/include -L/opt/homebrew/opt/sfml@2/lib
 
 LIBCONFIG	=	-lconfig++
 
@@ -33,6 +35,7 @@ SRC 		= 	$(PRIMITIVES)FactoryPrimitives.cpp \
 				$(MATH)Rectangle3D.cpp \
 				$(MATH)Vector3D.cpp \
 				$(MATH)Matrices.cpp \
+				$(MATH)AABB.cpp \
 				$(MATERIAL)Material.cpp \
 				$(MATERIAL)Color.cpp \
 				$(RAYTRACER)Ray.cpp \
@@ -42,7 +45,10 @@ SRC 		= 	$(PRIMITIVES)FactoryPrimitives.cpp \
 				$(UTILS)Utils.cpp \
 				$(UTILS)DynamicPlugins.cpp \
 				$(SCENE)Scene.cpp \
+				$(SCENE)BVHPrimitivesBuilder.cpp \
 				./src/main.cpp \
+				./src/SFMLWindow.cpp \
+				./src/WindowAtt.cpp \
 				./src/Simulation.cpp
 
 SPHERE_SRC	=	$(PRIMITIVES)Sphere.cpp
@@ -94,8 +100,7 @@ all: core primitives_lib lights_lib
 core: $(NAME)
 
 $(NAME): $(SRC)
-	g++ $^ -o $@ $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
-# 	g++ $(SRC) -o $(NAME) $(CPPFLAGS) -I/opt/homebrew/opt/sfml@2/include -L/opt/homebrew/opt/sfml@2/lib $(SFMLFLAGS)
+	g++ $(SRC) -o $(NAME) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(BREWSFML) $(SFMLFLAGS)
 
 clean:
 	rm -f $(OBJ)
@@ -117,13 +122,13 @@ $(POINT_OBJ) $(AMBIANT_OBJ) $(DIRECTIONAL_OBJ) $(ALIGHT_OBJ): %.o: %.cpp
 	g++ -c $< -o $@ $(PICFLAGS) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG)
 
 primitives_lib: $(SPHERE_OBJ) $(PLANE_OBJ) $(DISK_OBJ) $(CYLINDER_OBJ) $(CONE_OBJ) $(APRIM_OBJ)
-	g++ -shared -o $(PLUGIN_CYLINDER) $(SRC) $(DISK_OBJ) $(CYLINDER_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(PICFLAGS)
-	g++ -shared -o $(PLUGIN_CONE) $(SRC) $(DISK_OBJ) $(CONE_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(PICFLAGS)
-	g++ -shared -o $(PLUGIN_DISK) $(SRC) $(DISK_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(PICFLAGS)
-	g++ -shared -o $(PLUGIN_SPHERE) $(SRC) $(SPHERE_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(PICFLAGS)
-	g++ -shared -o $(PLUGIN_PLANE) $(SRC) $(PLANE_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(PICFLAGS)
+	g++ -shared -o $(PLUGIN_CYLINDER) $(SRC) $(DISK_OBJ) $(CYLINDER_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(BREWSFML) $(SFMLFLAGS) $(PICFLAGS)
+	g++ -shared -o $(PLUGIN_CONE) $(SRC) $(DISK_OBJ) $(CONE_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(BREWSFML) $(SFMLFLAGS) $(PICFLAGS)
+	g++ -shared -o $(PLUGIN_DISK) $(SRC) $(DISK_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(BREWSFML) $(SFMLFLAGS) $(PICFLAGS)
+	g++ -shared -o $(PLUGIN_SPHERE) $(SRC) $(SPHERE_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(BREWSFML) $(SFMLFLAGS) $(PICFLAGS)
+	g++ -shared -o $(PLUGIN_PLANE) $(SRC) $(PLANE_SRC) $(APRIM_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(BREWSFML) $(SFMLFLAGS) $(PICFLAGS)
 
 lights_lib: $(POINT_OBJ) $(AMBIANT_OBJ) $(DIRECTIONAL_OBJ) $(ALIGHT_OBJ)
-	g++ -shared -o $(PLUGIN_POINT) $(SRC) $(POINT_OBJ) $(ALIGHT_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(PICFLAGS)
-	g++ -shared -o $(PLUGIN_AMBIANT) $(SRC) $(AMBIANT_OBJ) $(ALIGHT_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(PICFLAGS)
-	g++ -shared -o $(PLUGIN_DIRECTIONAL) $(SRC) $(DIRECTIONAL_OBJ) $(ALIGHT_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(PICFLAGS)
+	g++ -shared -o $(PLUGIN_POINT) $(SRC) $(POINT_OBJ) $(ALIGHT_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(BREWSFML) $(SFMLFLAGS) $(PICFLAGS)
+	g++ -shared -o $(PLUGIN_AMBIANT) $(SRC) $(AMBIANT_OBJ) $(ALIGHT_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(BREWSFML) $(SFMLFLAGS) $(PICFLAGS)
+	g++ -shared -o $(PLUGIN_DIRECTIONAL) $(SRC) $(DIRECTIONAL_OBJ) $(ALIGHT_OBJ) $(CPPFLAGS) $(BREWFLAGS) $(LIBCONFIG) $(BREWSFML) $(SFMLFLAGS) $(PICFLAGS)

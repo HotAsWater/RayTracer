@@ -3,71 +3,112 @@
 
 namespace RayTracer
 {
-	Simulation::Simulation(const std::string &scene_file)
-	: _currentSceneFile(scene_file) {}
+	Simulation::Simulation(const std::string &scene_file, bool sfml)
+	: _currentSceneFile(scene_file), _liveDisplay(sfml) {}
 
-	void Simulation::startSimulation(void)
+	void Simulation::startSimulation()
 	{
-		_mainScene.createSceneFromFile(_currentSceneFile);
-		
-		std::vector<std::vector<std::string>> pixels;
-		std::vector<std::string> ligne;
-		
-		RayTracer::Camera cam = _mainScene.getCamera();
+	    _mainScene.createSceneFromFile(_currentSceneFile);
+	    RayTracer::Camera cam = _mainScene.getCamera();
+	    double width = cam.getWidth();
+	    double height = cam.getHeight();
 
-		double width = cam.getWidth();
-		double height = cam.getHeight();
+	    auto pixels = initializePixelBuffer(width, height);
 
-		const auto &prims = _mainScene.getPrimitives();
-		const auto &lights = _mainScene.getLights();
+	    const auto& bvhRoot = _mainScene.getBVHTree();
+	    const auto& primitives = _mainScene.getPrimitives();
+	    const auto& lights = _mainScene.getLights();
 
-		RayTracer::HitRecord closestHit;
-		RayTracer::HitRecord tmpRecord;
-		
-		double u;
-		double v;
+	    launchRenderThreads(pixels, cam, bvhRoot, primitives, lights, width, height);
 
-		for (double y = 0; y < height; ++y)
-		{
-			for (double x = 0; x < width; ++x)
-			{
-				u = x / width;
-				v = y / height;
-				
-				RayTracer::Ray ray = cam.ray(u, v);
-				closestHit.setT(DBL_MAX);
-				bool shapeHit = false;
-				
-				for (const auto &prim : prims) {
-					if (prim->hit(ray, tmpRecord) && tmpRecord.getT() < closestHit.getT()) {
-						closestHit = tmpRecord;
-						shapeHit = true;
-					}
-				}
-
-				Math::Vec3 totalLight = {0,0,0};
-				if (shapeHit) {
-					for (const auto &light : lights) {
-						totalLight += light->computeLightContribution(closestHit, prims);
-					}
-				}
-
-				ligne.push_back(ConvertColorToString(closestHit.getMaterial().getColor() * totalLight));
-			}
-			pixels.insert(pixels.begin(), ligne);
-			ligne.clear();
-		}
-		writeColorsToPPM(pixels, width, height);
+	    writeColorsToPPM(pixels, width, height);
 	}
 
-	void Simulation::writeColorsToPPM(const std::vector<std::vector<std::string>> &pixels, double width, double height)
+	std::vector<std::vector<RayTracer::Color>> Simulation::initializePixelBuffer(int width, int height)
+	{
+	    std::vector<std::vector<RayTracer::Color>> pixels(height);
+	    for (auto& row : pixels)
+	        row.resize(width);
+	    return pixels;
+	}
+
+	void Simulation::launchRenderThreads(
+	    std::vector<std::vector<RayTracer::Color>>& pixels,
+	    const RayTracer::Camera& cam,
+	    const std::shared_ptr<RayTracer::BVHNode>& bvhRoot,
+	    const std::vector<std::shared_ptr<RayTracer::IPrimitives>>& primitives,
+	    const std::vector<std::shared_ptr<RayTracer::ILights>>& lights,
+	    int width, int height)
+	{
+		auto windowAtt = std::make_shared<RayTracer::WindowAtt>();
+		_SFMLWindow = std::make_shared<RayTracer::SFML>(width, height);
+
+		windowAtt->setObserver(_SFMLWindow);
+		windowAtt->createImage(width, height);
+
+	    std::atomic<int> nextRow(0);
+	    unsigned int numThreads = std::thread::hardware_concurrency();
+	    if (numThreads == 0) numThreads = 4;
+
+	    std::vector<std::thread> threads;
+
+	    auto worker = [&]() {
+	        while (true) {
+	            int y = nextRow.fetch_add(1);
+	            if (y >= height) break;
+	            RayTracer::HitRecord closestHit;
+
+	            for (int x = 0; x < width; ++x) {
+	            	closestHit.setT(DBL_MAX);
+	            	RayTracer::Color color = computePixelColor(cam, bvhRoot, primitives, lights, x, y, width, height, closestHit);
+	                pixels[height - y - 1][x] = color;
+	                windowAtt->updateImage(x, height - y - 1, toSFColor(color));
+	            }
+	            windowAtt->notifyObserver();
+	        }
+	    };
+
+
+	    for (unsigned int i = 0; i < numThreads; ++i)
+	        threads.emplace_back(worker);
+
+	    _SFMLWindow->startDisplay(width, height);
+	    
+	    for (auto& t : threads)
+	        t.join();
+	}
+
+	RayTracer::Color Simulation::computePixelColor(
+	    const RayTracer::Camera& cam,
+	    const std::shared_ptr<RayTracer::BVHNode>& bvhRoot,
+	    const std::vector<std::shared_ptr<RayTracer::IPrimitives>>& primitives,
+	    const std::vector<std::shared_ptr<RayTracer::ILights>>& lights,
+	    int x, int y, int width, int height, RayTracer::HitRecord &closestHit)
+	{
+	    double u = double(x) / width;
+	    double v = double(y) / height;
+
+	    RayTracer::Ray ray = cam.ray(u, v);
+
+	    bool shapeHit = bvhRoot->intersect(ray, closestHit);
+
+	    Math::Vec3 totalLight = {0, 0, 0};
+	    if (shapeHit) {
+	        for (const auto& light : lights)
+	            totalLight += light->computeLightContribution(closestHit, primitives);
+	    }
+
+	    return closestHit.getMaterial().getColor() * totalLight;
+	}
+
+	void Simulation::writeColorsToPPM(const std::vector<std::vector<RayTracer::Color>> &pixels, double width, double height)
 	{
 		std::ofstream MyFile("screenshots/test.ppm", std::ofstream::out);
 
 		MyFile << "P3\n" << int(width) << " " << int(height) << "\n255\n\n";
 		for (auto colone : pixels) {
 			for (auto chr : colone) {
-				MyFile << chr;
+				MyFile << ConvertColorToString(chr);
 			}
 		}
 		MyFile.close();
@@ -81,5 +122,14 @@ namespace RayTracer
 		result += std::to_string(static_cast<int> (std::clamp((color.getG() * 255.0), 0.0, 255.0))) + " ";
 		result += std::to_string(static_cast<int> (std::clamp((color.getB() * 255.0), 0.0, 255.0))) + "\n";
 		return result;
+	}
+
+	sf::Color Simulation::toSFColor(const RayTracer::Color& color)
+	{
+	    return sf::Color(
+	        static_cast<sf::Uint8>(std::clamp(color.getR(), 0.0, 1.0) * 255),
+	        static_cast<sf::Uint8>(std::clamp(color.getG(), 0.0, 1.0) * 255),
+	        static_cast<sf::Uint8>(std::clamp(color.getB(), 0.0, 1.0) * 255)
+	    );
 	}
 }

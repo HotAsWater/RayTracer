@@ -35,6 +35,8 @@ namespace Math
 
 		Vec3 normalize(void) const;
 
+		double operator[](int i) const;
+
 		Vec3 operator*(const double &value) const;
 		Vec3 &operator*=(const double &value);
 

@@ -15,7 +15,7 @@ namespace Math
 		Rectangle3D(const Math::Point3D &left_corner, const Math::Vec3 &_horizontal, const Math::Vec3 &vertical);
 		Rectangle3D(const Rectangle3D &rect);
 
-		Math::Point3D pointAt(double u, double v);
+		Math::Point3D pointAt(double u, double v) const;
 
 		Rectangle3D& operator=(const Rectangle3D& other);
 	protected:

@@ -62,15 +62,25 @@ namespace RayTracer
 		    double t1 = (-b - std::sqrt(discriminant)) / (2 * a);
 		    // double t2 = (-b + std::sqrt(discriminant)) / (2 * a);
 
-		    hitRecord.setT(t1);
-		    hitRecord.setHitPoint(ray.pointForT(t1));
-		    hitRecord.setMaterial(_material);
-		    hitRecord.setFaceNormal(ray, (hitRecord.getHitPoint() - _origin).normalize());
-		    hitRecord.setHitObject(const_cast <RayTracer::IPrimitives *> (reinterpret_cast<const RayTracer::IPrimitives *> (this)));
+		    if (t1 < hitRecord.getT()) {
+			    hitRecord.setT(t1);
+			    hitRecord.setHitPoint(ray.pointForT(t1));
+			    hitRecord.setMaterial(_material);
+			    hitRecord.setFaceNormal(ray, (hitRecord.getHitPoint() - _origin).normalize());
+			    hitRecord.setHitObject(const_cast <RayTracer::IPrimitives *> (reinterpret_cast<const RayTracer::IPrimitives *> (this)));
+			}
 		   	return true;
 		}
 		return false;
     }
+
+    bool Sphere::createBBox(void) {
+	    _bbox = Math::AABB (
+	        _origin - Math::Vec3(_radius, _radius, _radius),
+	        _origin + Math::Vec3(_radius, _radius, _radius)
+	    );
+	    return true;
+	}
 }
 
 extern "C" std::shared_ptr<RayTracer::IPrimitives> make_sphere_prim(const libconfig::Setting& setting) {

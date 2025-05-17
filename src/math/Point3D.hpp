@@ -23,9 +23,12 @@ namespace Math
 		double dot(const Vec3 &other) const;
 		double dot(const Point3D &other) const;
 
+		double operator[](int i) const;
+
 		Point3D operator+(const Vec3& other) const;
 
 		Vec3 operator-(const Point3D& other) const;
+		Vec3 operator-(const Vec3& other) const;
 
 		Point3D& operator=(const Point3D& other);
 	protected:

@@ -12,6 +12,7 @@ namespace RayTracer
 		Sphere(const libconfig::Setting& setting);
 
 		bool hit(const Ray &ray, RayTracer::HitRecord &hitRecord) const override;
+		bool createBBox(void) override;
 	protected:
 	};
 }

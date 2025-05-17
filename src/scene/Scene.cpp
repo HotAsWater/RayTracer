@@ -44,6 +44,7 @@ namespace RayTracer
 	    	throw SceneError(e.what());
 	    }
 
+	    _bvhRoot = RayTracer::BVHPrimitivesBuilder::build(_primitivesRaw);
 	}
 
 	void Scene::loadPrimitivesPlugins(void)
@@ -85,7 +86,9 @@ namespace RayTracer
 				int primsCount = prims.getLength();
 
 				for (int i = 0; i < primsCount; ++i) {
-			    	_primitives.push_back(FactoryPrim::createPrimitive(pair.first.c_str(), prims[i]));
+					std::shared_ptr<RayTracer::IPrimitives> prim = FactoryPrim::createPrimitive(pair.first.c_str(), prims[i]);
+					prim->createBBox();
+			    	_primitivesRaw.push_back(prim);
 				}
 			}
 		}
@@ -115,34 +118,19 @@ namespace RayTracer
 				int primsCount = prims.getLength();
 
 				for (int i = 0; i < primsCount; ++i) {
-			    	// _primitives.push_back(FactoryPrim::createPrimitive(pair.first.c_str(), prims[i]));
+			    	// _primitivesRaw.push_back(FactoryPrim::createPrimitive(pair.first.c_str(), prims[i]));
 			    	std::shared_ptr<RayTracer::IPrimitives> prim = FactoryPrim::createPrimitive(pair.first.c_str(), prims[i]);
 
 			    	Math::Vec3 dirToPrim(prim->getOrigin());
 			    	dirToPrim = Math::MatrciesMethods::rotateVector(dirToPrim, rotation);
 			    	prim->setOrigin(origin + dirToPrim);
 			    	prim->setDirection(Math::MatrciesMethods::rotateVector(prim->getDirection(), rotation));
-			    	// printf("%.2f %.2f %.2f\n", prim->getDirection().getX(), prim->getDirection().getY(), prim->getDirection().getZ());
-			    	_primitives.push_back(prim);
+			    	prim->createBBox();
+			    	_primitivesRaw.push_back(prim);
 				}
 			}
 		}
 	}
-
-	// void Scene::parseLightsFromCfg(const libconfig::Setting& lights, const Math::Point3D &origin, const  Math::Vec3 &rotation)
-	// {
-	// 	for (const auto& pair : FactoryLight::lightsMap) {
-	// 		if (lights.exists(pair.first.c_str())) {
-	// 			const libconfig::Setting& ligh = lights[pair.first.c_str()];
-
-	// 			int lightsCount = ligh.getLength();
-
-	// 			for (int i = 0; i < lightsCount; ++i) {
-	// 		    	_lights.push_back(FactoryLight::createLights(pair.first.c_str(), ligh[i]));
-	// 			}
-	// 		}
-	// 	}
-	// }
 
 	void Scene::parseImportsFromCfg(const libconfig::Setting& imports)
 	{
@@ -200,11 +188,13 @@ namespace RayTracer
 		}
 	}
 
-	std::vector<std::shared_ptr<RayTracer::IPrimitives>> Scene::getPrimitives(void) { return _primitives; }
+	std::shared_ptr<RayTracer::BVHNode> Scene::getBVHTree(void) const { return _bvhRoot; }
+	
+	std::vector<std::shared_ptr<RayTracer::IPrimitives>> Scene::getPrimitives(void) const { return _primitivesRaw; }
 
-	std::vector<std::shared_ptr<RayTracer::ILights>> Scene::getLights(void) { return _lights; }
+	std::vector<std::shared_ptr<RayTracer::ILights>> Scene::getLights(void) const { return _lights; }
 
-	RayTracer::Camera Scene::getCamera(void) { return _camera; }
+	RayTracer::Camera Scene::getCamera(void) const { return _camera; }
 
 	Scene::SceneError::SceneError(const std::string &message): RayTracer::RayTracerError("SceneError: " + message) {}
 }

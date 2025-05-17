@@ -1,5 +1,7 @@
 #pragma once
 
+#include "BVHPrimitivesBuilder.hpp"
+
 #include "../vision/Camera.hpp"
 #include "../primitives/FactoryPrimitives.hpp"
 #include "../lights/FactoryLights.hpp"
@@ -17,7 +19,10 @@ namespace RayTracer
 	private:
 		RayTracer::Camera _camera;
 		std::unordered_set<std::string> _loadedScenes;
-		std::vector<std::shared_ptr<RayTracer::IPrimitives>> _primitives;
+		
+		std::shared_ptr<RayTracer::BVHNode> _bvhRoot;
+		std::vector<std::shared_ptr<IPrimitives>> _primitivesRaw;
+
 		std::vector<std::shared_ptr<RayTracer::ILights>> _lights;
 
 		void parsePrimitivesFromCfg(const libconfig::Setting& primitives);
@@ -39,9 +44,10 @@ namespace RayTracer
 
 		void createSceneFromFile(const std::string &scene_file);
 
-		std::vector<std::shared_ptr<RayTracer::IPrimitives>> getPrimitives(void);
-		std::vector<std::shared_ptr<RayTracer::ILights>> getLights(void);
-		RayTracer::Camera getCamera(void);
+		std::shared_ptr<RayTracer::BVHNode> getBVHTree(void) const;
+		std::vector<std::shared_ptr<RayTracer::IPrimitives>> getPrimitives(void) const;
+		std::vector<std::shared_ptr<RayTracer::ILights>> getLights(void) const;
+		RayTracer::Camera getCamera(void) const;
 	protected:
 	};
 }

@@ -66,6 +66,12 @@ namespace Math
 		return (Vec3) {_x / length, _y / length, _z / length};
 	}
 
+	double Vec3::operator[](int i) const {
+	    if (i == 0) return _x;
+	    if (i == 1) return _y;
+	    return _z;
+	}
+
 	Vec3 Vec3::operator*(const double& value) const
 	{
 		return Vec3(_x * value, _y * value, _z * value);

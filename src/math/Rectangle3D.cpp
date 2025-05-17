@@ -12,7 +12,7 @@ namespace Math
         _vertical = rect._vertical;
     }
 
-    Point3D Rectangle3D::pointAt(double u, double v)
+    Point3D Rectangle3D::pointAt(double u, double v) const
     {
         if (u < 0.0 || u > 1.0 || v < 0.0 || v > 1.0) {
             throw std::out_of_range("u and v must be in [0, 1]");

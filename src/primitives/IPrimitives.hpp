@@ -15,7 +15,7 @@ namespace RayTracer
 	public:
 		virtual ~IPrimitives() = default;
 
-		virtual bool hit(const Ray &ray, RayTracer::HitRecord &hitRecord) const = 0; // change the return value to a class stocking all info needed
+		virtual bool hit(const Ray &ray, RayTracer::HitRecord &hitRecord) const = 0;
 
     	virtual RayTracer::Material getMaterial(void) const = 0;
 		virtual void setMaterial(const RayTracer::Material &material) = 0;
@@ -28,5 +28,10 @@ namespace RayTracer
 
 		virtual Math::Vec3 getDirection(void) const = 0;
 		virtual void setDirection(const Math::Vec3 &direction) = 0;
+
+		virtual Math::AABB getBBox() const = 0;
+		virtual void setBBox(const Math::AABB &newbb) = 0;
+
+		virtual bool createBBox(void) = 0;
 	};
 }

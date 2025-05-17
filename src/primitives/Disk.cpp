@@ -57,7 +57,7 @@ namespace RayTracer
 		    if (t >= 0) {
 		    	Math::Point3D hitPoint = ray.pointForT(t);
 		    	double lenghtHtoO = (hitPoint - _origin).getLength();
-		    	if (lenghtHtoO < _radius) {
+		    	if (lenghtHtoO < _radius && t < hitRecord.getT()) {
 		    		hitRecord.setT(t);
 				    hitRecord.setHitPoint(hitPoint);
 				    hitRecord.setMaterial(_material);
@@ -68,6 +68,16 @@ namespace RayTracer
 		    }
 		}
 		return false;
+	}
+
+	bool Disk::createBBox() {
+	    constexpr float INF = 1e6f;
+
+	    _bbox = Math::AABB(
+	        Math::Vec3(-INF, -INF, -INF),
+	        Math::Vec3(+INF, +INF, +INF)
+	    );
+	    return true;
 	}
 }
 

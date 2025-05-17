@@ -44,7 +44,7 @@ namespace RayTracer
         _screen = (Math::Rectangle3D) {_lower_left_corner,_horizontal, _vertical};
     }
 
-    RayTracer::Ray Camera::ray(double u, double v) {
+    RayTracer::Ray Camera::ray(double u, double v) const {
         return RayTracer::Ray(_origin, (_screen.pointAt(u, v) - _origin).normalize());
     }
 

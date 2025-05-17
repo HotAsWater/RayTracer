@@ -27,10 +27,14 @@ namespace RayTracer
 
 		Math::Vec3 getDirection(void) const;
 		void setDirection(const Math::Vec3 &direction);
+
+		Math::AABB getBBox() const;
+		void setBBox(const Math::AABB &newbb);
 	protected:
 		Math::Point3D _origin;
 		Math::Vec3 _rotation;
 		Math::Vec3 _direction;
 		RayTracer::Material _material;
+		Math::AABB _bbox;
 	};
 }

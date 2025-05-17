@@ -11,6 +11,7 @@ namespace RayTracer
 		Plane(const libconfig::Setting& setting);
 
 		bool hit(const Ray &ray, RayTracer::HitRecord &hitRecordy) const override;
+		bool createBBox(void) override;
 	protected:
 	};
 }

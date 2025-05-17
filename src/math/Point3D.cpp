@@ -31,6 +31,12 @@ namespace Math
 		return _x * other._z + _y * other._y + _z * other._z;
 	}
 
+	double Point3D::operator[](int i) const {
+	    if (i == 0) return _x;
+	    if (i == 1) return _y;
+	    return _z;
+	}
+
 	Point3D Point3D::operator+(const Vec3& other) const
 	{
 		return Point3D(_x + other.getX(), _y + other.getY(), _z + other.getZ());
@@ -39,6 +45,11 @@ namespace Math
 	Vec3 Point3D::operator-(const Point3D& other) const
 	{
 		return Vec3(_x - other._x, _y - other._y, _z - other._z);
+	}
+
+	Vec3 Point3D::operator-(const Vec3& other) const
+	{
+		return Vec3(_x - other.getX(), _y - other.getY(), _z - other.getZ());
 	}
 
 	Point3D& Point3D::operator=(const Point3D& other)

@@ -108,11 +108,23 @@ namespace RayTracer
 	    Math::Point3D axisPoint = _origin + V * m;
 	    Math::Vec3 normal = (hitPoint - axisPoint).normalize();
 
-	    hitRecord.setT(t);
-	    hitRecord.setHitPoint(hitPoint);
-	    hitRecord.setMaterial(_material);
-	    hitRecord.setFaceNormal(ray, normal);
-	    hitRecord.setHitObject(const_cast<RayTracer::IPrimitives *>(reinterpret_cast<const RayTracer::IPrimitives *>(this)));
+	    if (t < hitRecord.getT()) {
+	    	hitRecord.setT(t);
+		    hitRecord.setHitPoint(hitPoint);
+		    hitRecord.setMaterial(_material);
+		    hitRecord.setFaceNormal(ray, normal);
+		    hitRecord.setHitObject(const_cast<RayTracer::IPrimitives *>(reinterpret_cast<const RayTracer::IPrimitives *>(this)));
+		}
+	    return true;
+	}
+
+	bool Cylinder::createBBox() {
+	    constexpr float INF = 1e6f;
+
+	    _bbox = Math::AABB(
+	        Math::Vec3(-INF, -INF, -INF),
+	        Math::Vec3(+INF, +INF, +INF)
+	    );
 	    return true;
 	}
 }

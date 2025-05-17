@@ -25,5 +25,9 @@ namespace RayTracer
 	
 	void APrimitives::setDirection(const Math::Vec3 &direction) { _direction = direction; }
 
+	Math::AABB APrimitives::getBBox() const { return _bbox; }
+	
+	void APrimitives::setBBox(const Math::AABB &newbb) { _bbox = newbb; }
+
 	APrimitives::PrimitivesError::PrimitivesError(const std::string &message): RayTracer::RayTracerError("PrimitivesError: " + message) {}
 }

@@ -49,7 +49,7 @@ namespace RayTracer
 		if (fabs(denom) > epsilon) {
 		    Math::Vec3 p0l0 = _origin - ray.getOrigin();
 		    double t = _direction.dot(p0l0) / denom;
-		    if (t >= 0) {
+		    if (t >= 0 && t < hitRecord.getT()) {
 		    	hitRecord.setT(t);
 			    hitRecord.setHitPoint(ray.pointForT(t));
 			    hitRecord.setMaterial(_material);
@@ -59,6 +59,16 @@ namespace RayTracer
 		    }
 		}
 		return false;
+	}
+
+	bool Plane::createBBox() {
+	    constexpr float INF = 1e6f;
+
+	    _bbox = Math::AABB (
+	        Math::Vec3(-INF, -INF, -INF),
+	        Math::Vec3(+INF, +INF, +INF)
+	    );
+	    return true;
 	}
 }
 
