@@ -1,4 +1,3 @@
-screenshots/*.ppm
 raytracer
 plugins/*.so
 src/primitives/*.o
